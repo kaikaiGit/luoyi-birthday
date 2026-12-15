@@ -619,12 +619,6 @@
     .ghost-btn:hover { transform: translateY(-2px); border-color: var(--line-hi); color: var(--gold-hi); }
     .ghost-btn:active { transform: scale(0.96); }
 
-    .ghost-btn[aria-pressed="true"] {
-      border-color: var(--line-hi);
-      color: var(--gold-hi);
-      box-shadow: 0 0 20px var(--gold-glow);
-    }
-
     @media (max-height: 700px) {
       .hero-title { top: calc(3.8rem + env(safe-area-inset-top, 0px)); }
       .hero-kicker { display: none; }
@@ -1215,13 +1209,6 @@
         </div>
         <div class="hero-btn-row row-pre">
           <button type="button" class="glow-btn" id="blow-btn">吹灭蜡烛</button>
-          <button type="button" class="ghost-btn" id="mic-btn" aria-pressed="false">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-              <rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" />
-              <path d="M3 7.5 C3 10.5 5.2 12.5 8 12.5 C10.8 12.5 13 10.5 13 7.5 M8 12.5 V14.5" />
-            </svg>
-            <span id="mic-label">对着手机吹</span>
-          </button>
         </div>
         <div class="hero-btn-row row-post">
           <button type="button" class="glow-btn" id="replay-btn">✦ 再看一次</button>
@@ -2096,8 +2083,6 @@
         g.restore();
       }
 
-      let windLevel = 0;
-
       function drawCandle(cd, now, c, off) {
         const g = hCtx;
         const depth = (cd.zn + 1) / 2;
@@ -2144,7 +2129,7 @@
           const flick = 0.88 + 0.12 * Math.sin(now * 0.018 + cd.ph) + 0.06 * Math.sin(now * 0.047 + cd.ph * 2);
           const fh = CK.CH * 0.46 * s * cd.f * flick;
           const fw = Math.max(3, w * 0.72) * Math.min(1, cd.f * 1.2);
-          const lean = (Math.sin(now * 0.01 + cd.ph) * 0.8 + windLevel * 5) * cd.f;
+          const lean = Math.sin(now * 0.01 + cd.ph) * 0.8 * cd.f;
           g.beginPath();
           g.moveTo(x + lean, tipY - fh);
           g.bezierCurveTo(x + fw + lean * 0.5, tipY - fh * 0.45, x + fw * 0.9, tipY, x, tipY + 1);
@@ -2532,8 +2517,6 @@
          6. THE RITUAL: open → light 20 candles → wish → blow → celebrate
       ================================================================ */
       const intro = document.getElementById("intro");
-      const micBtn = document.getElementById("mic-btn");
-      const micLabel = document.getElementById("mic-label");
       let opened = false;
       let state = "intro";
       let lightToken = 0;
@@ -2626,7 +2609,6 @@
 
       function celebrate() {
         state = "blown";
-        stopMic();
         document.body.classList.add("blown");
         setHint("20 岁生日快乐 · 轻点夜空放烟花");
         dimPulse = 1;
@@ -2710,70 +2692,6 @@
           music.chord([440.0, 523.25, 659.25, 880.0]);
         });
       });
-
-      /* Blow into the microphone */
-      let mic = null;
-
-      function stopMic() {
-        if (!mic) return;
-        mic.stream.getTracks().forEach((t) => t.stop());
-        mic = null;
-        windLevel = 0;
-        micBtn.setAttribute("aria-pressed", "false");
-        micLabel.textContent = "对着手机吹";
-      }
-
-      async function startMic() {
-        if (mic) { stopMic(); setHint("闭上眼许个愿，再吹灭蜡烛"); return; }
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          setHint("这里用不了麦克风，点「吹灭蜡烛」也可以");
-          return;
-        }
-        try {
-          music.ensure();
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const src = music.ctx.createMediaStreamSource(stream);
-          const an = music.ctx.createAnalyser();
-          an.fftSize = 512;
-          src.connect(an);
-          mic = { stream, an, buf: new Uint8Array(an.fftSize), hot: 0, frame: 0 };
-          micBtn.setAttribute("aria-pressed", "true");
-          micLabel.textContent = "正在听…";
-          setHint("对着手机用力吹一口气");
-        } catch (err) {
-          setHint("没有拿到麦克风权限，点「吹灭蜡烛」也可以");
-        }
-      }
-
-      function updateMic() {
-        if (!mic) return;
-        mic.an.getByteTimeDomainData(mic.buf);
-        let sum = 0;
-        for (let i = 0; i < mic.buf.length; i++) {
-          const v = (mic.buf[i] - 128) / 128;
-          sum += v * v;
-        }
-        const rms = Math.sqrt(sum / mic.buf.length);
-        windLevel += (clamp((rms - 0.04) * 5, 0, 1.4) - windLevel) * 0.3;
-        if (state !== "lit" && state !== "lighting" && state !== "blowing") return;
-        mic.frame += 1;
-        if (rms > 0.13) {
-          mic.hot += 1;
-          if (mic.hot >= 3 && mic.frame % 4 === 0) {
-            if (state !== "blowing") { lightToken++; state = "blowing"; }
-            const litNow = candles.filter((c) => c.target > 0);
-            const k = Math.min(litNow.length, 1 + Math.floor((rms - 0.13) * 28));
-            for (let j = 0; j < k; j++) {
-              const pick = litNow.splice(Math.floor(Math.random() * litNow.length), 1)[0];
-              if (pick) extinguish(pick);
-            }
-          }
-        } else {
-          mic.hot = 0;
-        }
-      }
-
-      micBtn.addEventListener("click", startMic);
 
       /* ================================================================
          7. GIFTS
@@ -3100,8 +3018,6 @@
             skyCtx.fill();
           }
         }
-
-        updateMic();
 
         const heroRect = hero.getBoundingClientRect();
         if (heroRect.bottom > 0 && heroRect.top < H) renderHero(now);
