@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#040b0a" />
-  <title>致罗亦 · 一份圣诞礼物</title>
-  <meta name="description" content="给罗亦的圣诞生日礼物：拆开礼盒，看星光聚成圣诞树。生日快乐，天天开心。" />
+  <meta name="theme-color" content="#060b0a" />
+  <title>罗亦 · 20 岁生日快乐</title>
+  <meta name="description" content="给罗亦的 20 岁生日礼物：拆开礼盒，点亮 20 根蜡烛，许个愿再吹灭它们。生日快乐，天天开心。" />
   <style>
     :root {
-      --bg-top: #030a09;
-      --bg-mid: #081a16;
-      --bg-bot: #040d0b;
+      --bg-top: #050b0a;
+      --bg-mid: #0b1a17;
+      --bg-bot: #060d0c;
 
-      --glass: rgba(10, 26, 23, 0.56);
-      --glass-hi: rgba(15, 36, 31, 0.8);
+      --glass: rgba(12, 26, 23, 0.58);
+      --glass-hi: rgba(18, 36, 32, 0.82);
       --line: rgba(244, 214, 150, 0.2);
       --line-hi: rgba(255, 234, 186, 0.54);
 
@@ -22,8 +22,8 @@
       --gold-glow: rgba(242, 206, 130, 0.36);
 
       --ink: #faf5eb;
-      --ink-mid: #c3d5cf;
-      --ink-soft: #859e97;
+      --ink-mid: #c9d6d1;
+      --ink-soft: #8ea39c;
 
       --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
       --font-latin: "Baskerville", "Didot", "Palatino Linotype", Georgia, serif;
@@ -34,33 +34,33 @@
     }
 
     body[data-mood="rose"] {
-      --bg-top: #12070a;
-      --bg-mid: #210e14;
-      --bg-bot: #100609;
-      --glass: rgba(34, 15, 21, 0.58);
-      --glass-hi: rgba(46, 20, 28, 0.82);
+      --bg-top: #12070b;
+      --bg-mid: #221017;
+      --bg-bot: #10070a;
+      --glass: rgba(36, 16, 23, 0.6);
+      --glass-hi: rgba(48, 21, 30, 0.84);
       --line: rgba(247, 202, 188, 0.22);
       --line-hi: rgba(255, 224, 212, 0.56);
-      --gold: #f2c3b3;
-      --gold-hi: #ffeae2;
-      --gold-glow: rgba(242, 184, 174, 0.36);
-      --ink-mid: #dec8cc;
-      --ink-soft: #aa8e94;
+      --gold: #f5c4b6;
+      --gold-hi: #ffece4;
+      --gold-glow: rgba(244, 176, 172, 0.38);
+      --ink-mid: #e0cbcf;
+      --ink-soft: #ad9097;
     }
 
     body[data-mood="aurora"] {
-      --bg-top: #040e14;
-      --bg-mid: #0a202a;
-      --bg-bot: #040d13;
-      --glass: rgba(10, 28, 38, 0.58);
-      --glass-hi: rgba(14, 39, 52, 0.82);
+      --bg-top: #040e13;
+      --bg-mid: #0a2029;
+      --bg-bot: #040d12;
+      --glass: rgba(10, 28, 38, 0.6);
+      --glass-hi: rgba(14, 39, 52, 0.84);
       --line: rgba(182, 232, 228, 0.22);
       --line-hi: rgba(224, 252, 248, 0.54);
       --gold: #c6ece7;
       --gold-hi: #f2fffe;
       --gold-glow: rgba(148, 228, 220, 0.34);
-      --ink-mid: #bed8de;
-      --ink-soft: #81a3ad;
+      --ink-mid: #c0d9de;
+      --ink-soft: #84a5ad;
     }
 
     *,
@@ -90,7 +90,7 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(ellipse 90% 45% at 50% 6%, var(--gold-glow) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 45% at 50% 8%, var(--gold-glow) 0%, transparent 60%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
       color: var(--ink);
       overflow-x: hidden;
@@ -128,7 +128,7 @@
     }
 
     /* =================================================================
-       OPENING: A SEALED GIFT WAITING TO BE OPENED
+       OPENING: A SEALED GIFT
     ================================================================= */
     .intro {
       position: fixed;
@@ -141,8 +141,7 @@
       text-align: center;
       padding: 2rem 1.5rem;
       cursor: pointer;
-      background:
-        radial-gradient(circle at 50% 44%, rgba(30, 58, 48, 0.32) 0%, rgba(3, 9, 8, 0.8) 58%, rgba(2, 5, 4, 0.94) 100%);
+      background: radial-gradient(circle at 50% 44%, rgba(40, 52, 44, 0.3) 0%, rgba(4, 9, 8, 0.82) 58%, rgba(2, 5, 4, 0.95) 100%);
       transition: opacity 0.9s var(--ease-out) 0.38s, visibility 0s linear 1.3s;
       user-select: none;
       -webkit-user-select: none;
@@ -183,13 +182,9 @@
       transition: transform 0.75s var(--ease-spring), opacity 0.6s ease 0.1s;
     }
 
-    .ig-glint {
-      animation: glint 3.6s ease-in-out infinite;
-    }
+    .ig-glint { animation: glint 3.6s ease-in-out infinite; }
 
-    .intro.opening .intro-gift {
-      animation: giftPop 0.55s var(--ease-out) forwards;
-    }
+    .intro.opening .intro-gift { animation: giftPop 0.55s var(--ease-out) forwards; }
 
     .intro.opening .ig-lid {
       transform: translate(18px, -78px) rotate(26deg);
@@ -210,9 +205,7 @@
       pointer-events: none;
     }
 
-    .intro.opening .intro-flash {
-      animation: flashBurst 1.15s var(--ease-out) forwards;
-    }
+    .intro.opening .intro-flash { animation: flashBurst 1.15s var(--ease-out) forwards; }
 
     .intro-to {
       font-family: var(--font-latin);
@@ -226,8 +219,8 @@
     .intro-line {
       font-size: clamp(1.2rem, 5.2vw, 1.5rem);
       color: var(--ink);
-      letter-spacing: 0.22em;
-      text-indent: 0.22em;
+      letter-spacing: 0.18em;
+      text-indent: 0.18em;
       text-shadow: 0 0 24px rgba(255, 220, 150, 0.25);
     }
 
@@ -304,16 +297,11 @@
       max-width: 760px;
       margin: 0 auto;
       pointer-events: none;
-      transition: opacity 1s ease 3.4s;
+      transition: opacity 1s ease 3.2s;
     }
 
-    body:not(.revealed) .top-bar {
-      opacity: 0;
-    }
-
-    body.revealed .top-bar > * {
-      pointer-events: auto;
-    }
+    body:not(.revealed) .top-bar { opacity: 0; }
+    body.revealed .top-bar > * { pointer-events: auto; }
 
     .brand-mark {
       display: inline-flex;
@@ -395,7 +383,7 @@
     }
 
     /* =================================================================
-       HERO: STARLIGHT THAT GATHERS INTO A CHRISTMAS TREE
+       HERO: THE BIRTHDAY CAKE
     ================================================================= */
     .hero {
       position: relative;
@@ -415,17 +403,14 @@
       display: block;
       z-index: 1;
       touch-action: pan-y;
-      cursor: grab;
     }
-
-    .hero-canvas:active { cursor: grabbing; }
 
     .hero-title {
       position: absolute;
       z-index: 3;
       left: 0;
       right: 0;
-      top: calc(4.6rem + env(safe-area-inset-top, 0px));
+      top: calc(4.4rem + env(safe-area-inset-top, 0px));
       text-align: center;
       pointer-events: none;
       transition: opacity 0.7s ease, transform 0.7s var(--ease-out);
@@ -436,12 +421,23 @@
       transform: translateY(-10px);
     }
 
+    .hero-kicker {
+      font-family: var(--font-latin);
+      font-style: italic;
+      font-size: clamp(0.92rem, 3.8vw, 1.08rem);
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+      opacity: 0;
+      transition: opacity 1.2s ease 1.1s;
+    }
+
     .hero-name {
       font-weight: 500;
       font-size: clamp(2.6rem, 11vw, 4rem);
       line-height: 1.1;
-      letter-spacing: 0.28em;
-      text-indent: 0.28em;
+      letter-spacing: 0.36em;
+      text-indent: 0.36em;
       color: var(--gold-hi);
       text-shadow: 0 0 22px var(--gold-glow), 0 0 64px var(--gold-glow);
     }
@@ -454,23 +450,24 @@
     }
 
     body.revealed .hero-name span { animation: letterIn 1.3s var(--ease-out) forwards; }
-    body.revealed .hero-name span:nth-child(1) { animation-delay: 2.5s; }
-    body.revealed .hero-name span:nth-child(2) { animation-delay: 2.75s; }
+    body.revealed .hero-name span:nth-child(1) { animation-delay: 1.4s; }
+    body.revealed .hero-name span:nth-child(2) { animation-delay: 1.65s; }
 
     @keyframes letterIn {
       to { opacity: 1; filter: blur(0); transform: none; }
     }
 
     .hero-blessing {
-      margin-top: 0.55rem;
+      margin-top: 0.5rem;
       font-size: clamp(0.92rem, 3.7vw, 1.08rem);
       color: var(--gold);
-      letter-spacing: 0.3em;
-      text-indent: 0.3em;
+      letter-spacing: 0.26em;
+      text-indent: 0.26em;
       opacity: 0;
-      transition: opacity 1.2s ease 3.4s;
+      transition: opacity 1.2s ease 2.3s;
     }
 
+    body.revealed .hero-kicker,
     body.revealed .hero-blessing { opacity: 1; }
 
     .hero-dock {
@@ -484,7 +481,7 @@
       flex-direction: column;
       align-items: center;
       gap: 0.7rem;
-      transition: opacity 1s ease 3.8s, transform 1s var(--ease-out) 3.8s;
+      transition: opacity 1s ease 3.4s, transform 1s var(--ease-out) 3.4s;
     }
 
     body:not(.revealed) .hero-dock {
@@ -494,26 +491,13 @@
     }
 
     .hero-hint {
-      min-height: 1.2rem;
-      font-family: var(--font-sans);
-      font-size: 0.74rem;
-      color: var(--ink-soft);
-      letter-spacing: 0.12em;
-      opacity: 0;
-    }
-
-    body.revealed .hero-hint { animation: hintShow 8s ease 4.4s forwards; }
-
-    .hero-hint.is-sticky {
-      animation: none !important;
-      opacity: 1;
+      min-height: 1.3rem;
+      font-size: 0.86rem;
       color: var(--gold-hi);
-    }
-
-    @keyframes hintShow {
-      0% { opacity: 0; }
-      12%, 82% { opacity: 1; }
-      100% { opacity: 0; }
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      text-shadow: 0 0 14px var(--gold-glow);
+      text-align: center;
     }
 
     .mood-switcher {
@@ -560,7 +544,7 @@
       box-shadow: 0 0 10px currentColor;
     }
     .gem-dot.spruce { background: #edd08c; color: #edd08c; }
-    .gem-dot.rose   { background: #ea788c; color: #ea788c; }
+    .gem-dot.rose   { background: #ef8a9c; color: #ef8a9c; }
     .gem-dot.aurora { background: #7be3db; color: #7be3db; }
 
     .hero-btn-row {
@@ -569,7 +553,12 @@
       justify-content: center;
       gap: 0.65rem;
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
+    }
+
+    body.blown .row-pre,
+    body:not(.blown) .row-post {
+      display: none;
     }
 
     .glow-btn {
@@ -578,10 +567,10 @@
       padding: 0 1.15rem;
       border-radius: 999px;
       border: 1px solid var(--line-hi);
-      background: linear-gradient(135deg, rgba(255, 240, 200, 0.24) 0%, rgba(237, 208, 140, 0.08) 100%);
+      background: linear-gradient(135deg, rgba(255, 240, 200, 0.26) 0%, rgba(237, 208, 140, 0.08) 100%);
       color: var(--gold-hi);
       font-family: var(--font-serif);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       letter-spacing: 0.14em;
       cursor: pointer;
       position: relative;
@@ -609,24 +598,36 @@
     .glow-btn:active { transform: scale(0.96); }
 
     .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
       min-height: 46px;
-      padding: 0 1.2rem;
+      padding: 0 1.1rem;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--glass);
       color: var(--ink-mid);
       font-family: var(--font-sans);
       font-size: 0.84rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.25s ease, color 0.25s ease;
+      white-space: nowrap;
+      transition: transform 0.2s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .ghost-btn:hover { transform: translateY(-2px); border-color: var(--line-hi); color: var(--gold-hi); }
     .ghost-btn:active { transform: scale(0.96); }
 
+    .ghost-btn[aria-pressed="true"] {
+      border-color: var(--line-hi);
+      color: var(--gold-hi);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
     @media (max-height: 700px) {
-      .hero-title { top: calc(3.9rem + env(safe-area-inset-top, 0px)); }
+      .hero-title { top: calc(3.8rem + env(safe-area-inset-top, 0px)); }
+      .hero-kicker { display: none; }
       .hero-name { font-size: 2.35rem; }
       .hero-dock { gap: 0.5rem; }
     }
@@ -697,9 +698,7 @@
 
     .jewel-panel {
       width: 100%;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255, 243, 209, 0.09) 0%, transparent 56%),
-        var(--glass);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 243, 209, 0.09) 0%, transparent 56%), var(--glass);
       border: 1px solid var(--line);
       border-radius: 28px;
       backdrop-filter: blur(20px);
@@ -709,7 +708,133 @@
       overflow: hidden;
     }
 
-    /* Capricorn crystal globe */
+    /* Gifts */
+    .gifts-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 700px) {
+      .gifts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    }
+
+    .gift-tile {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 16%, rgba(255, 243, 209, 0.1), transparent 64%), var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 1.35rem 0.75rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.52rem;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .gift-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, var(--gold-glow) 0%, transparent 66%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .gift-tile:hover { transform: translateY(-2px); border-color: var(--line-hi); }
+    .gift-tile:active { transform: scale(0.96); }
+
+    .gift-tile[aria-expanded="true"] {
+      border-color: var(--line-hi);
+      background: var(--glass-hi);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 0 28px var(--gold-glow);
+      transform: translateY(-3px);
+    }
+
+    .gift-tile[aria-expanded="true"]::before { opacity: 0.7; }
+
+    .gift-art {
+      width: 78px;
+      height: 78px;
+      overflow: visible;
+      position: relative;
+      z-index: 2;
+    }
+
+    .g-lid {
+      transform-origin: 39px 32px;
+      transition: transform 0.55s var(--ease-spring);
+    }
+
+    .gift-tile.is-opened .g-lid { transform: translateY(-10px) rotate(-10deg); }
+
+    .g-aura {
+      opacity: 0;
+      transform: translateY(10px) scale(0.45);
+      transform-origin: 39px 24px;
+      transition: opacity 0.45s ease, transform 0.58s var(--ease-spring);
+    }
+
+    .gift-tile.is-opened .g-aura { opacity: 1; transform: translateY(-4px) scale(1); }
+
+    .gift-word {
+      font-size: 0.96rem;
+      color: var(--ink);
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gift-pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid var(--line-hi);
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gift-tile.is-opened .gift-pip { background: var(--gold-hi); box-shadow: 0 0 10px var(--gold-hi); }
+
+    .gift-banner {
+      margin-top: 1.05rem;
+      padding: 1.35rem 1.2rem;
+      text-align: center;
+    }
+
+    .gift-blessing-line {
+      font-size: clamp(1.04rem, 4.3vw, 1.2rem);
+      color: var(--gold-hi);
+      letter-spacing: 0.12em;
+      line-height: 1.75;
+    }
+
+    .gift-dots {
+      margin-top: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .gift-dots span {
+      width: 22px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 243, 209, 0.16);
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gift-dots span.on { background: var(--gold-hi); box-shadow: 0 0 10px var(--gold-glow); }
+
+    /* Capricorn globe */
     .astro-panel {
       padding: 1.4rem 1.05rem 1.35rem;
       display: flex;
@@ -857,132 +982,6 @@
     }
     .signet-btn:active { transform: scale(0.95); }
 
-    /* Gift boxes */
-    .gifts-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
-    }
-
-    @media (min-width: 700px) {
-      .gifts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-    }
-
-    .gift-tile {
-      position: relative;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: radial-gradient(circle at 50% 16%, rgba(255, 243, 209, 0.1), transparent 64%), var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 1.35rem 0.75rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.52rem;
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease;
-    }
-
-    .gift-tile::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, var(--gold-glow) 0%, transparent 66%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
-    .gift-tile:hover { transform: translateY(-2px); border-color: var(--line-hi); }
-    .gift-tile:active { transform: scale(0.96); }
-
-    .gift-tile[aria-expanded="true"] {
-      border-color: var(--line-hi);
-      background: var(--glass-hi);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), 0 0 28px var(--gold-glow);
-      transform: translateY(-3px);
-    }
-
-    .gift-tile[aria-expanded="true"]::before { opacity: 0.7; }
-
-    .gift-art {
-      width: 78px;
-      height: 78px;
-      overflow: visible;
-      position: relative;
-      z-index: 2;
-    }
-
-    .g-lid {
-      transform-origin: 39px 32px;
-      transition: transform 0.55s var(--ease-spring);
-    }
-
-    .gift-tile.is-opened .g-lid { transform: translateY(-10px) rotate(-10deg); }
-
-    .g-aura {
-      opacity: 0;
-      transform: translateY(10px) scale(0.45);
-      transform-origin: 39px 24px;
-      transition: opacity 0.45s ease, transform 0.58s var(--ease-spring);
-    }
-
-    .gift-tile.is-opened .g-aura { opacity: 1; transform: translateY(-4px) scale(1); }
-
-    .gift-word {
-      font-size: 0.96rem;
-      color: var(--ink);
-      letter-spacing: 0.14em;
-      text-indent: 0.14em;
-      position: relative;
-      z-index: 2;
-    }
-
-    .gift-pip {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      border: 1px solid var(--line-hi);
-      position: relative;
-      z-index: 2;
-      transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .gift-tile.is-opened .gift-pip { background: var(--gold-hi); box-shadow: 0 0 10px var(--gold-hi); }
-
-    .gift-banner {
-      margin-top: 1.05rem;
-      padding: 1.35rem 1.2rem;
-      text-align: center;
-    }
-
-    .gift-blessing-line {
-      font-size: clamp(1.04rem, 4.3vw, 1.2rem);
-      color: var(--gold-hi);
-      letter-spacing: 0.12em;
-      line-height: 1.75;
-    }
-
-    .gift-dots {
-      margin-top: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .gift-dots span {
-      width: 22px;
-      height: 3px;
-      border-radius: 99px;
-      background: rgba(255, 243, 209, 0.16);
-      transition: background-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .gift-dots span.on { background: var(--gold-hi); box-shadow: 0 0 10px var(--gold-glow); }
-
     /* Wish */
     .wish-panel {
       padding: 1.45rem 1.15rem 1.4rem;
@@ -1087,6 +1086,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.42rem;
+      max-width: 100%;
       padding: 0.4rem 0.95rem;
       border-radius: 999px;
       background: rgba(255, 243, 209, 0.11);
@@ -1101,23 +1101,6 @@
       from { opacity: 0.01; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
     }
-
-    .back-tree-btn {
-      display: none;
-      margin: 0.95rem auto 0;
-      min-height: 40px;
-      padding: 0 1.15rem;
-      border-radius: 999px;
-      border: 1px solid var(--line-hi);
-      background: rgba(255, 243, 209, 0.09);
-      color: var(--gold-hi);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-
-    .back-tree-btn.is-shown { display: inline-flex; align-items: center; gap: 0.35rem; }
 
     .closing {
       text-align: center;
@@ -1151,8 +1134,8 @@
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Opening: the sealed gift -->
-  <div class="intro" id="intro" role="button" tabindex="0" aria-label="轻触拆开圣诞礼物">
+  <!-- Opening: a sealed gift -->
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="轻触拆开生日礼物">
     <div class="intro-gift" aria-hidden="true">
       <svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -1188,16 +1171,16 @@
       <div class="intro-flash"></div>
     </div>
     <p class="intro-to">To Luo Yi</p>
-    <p class="intro-line">有一份圣诞礼物给你</p>
+    <p class="intro-line">有一份 20 岁的生日礼物给你</p>
     <span class="intro-tap">轻触拆开</span>
   </div>
 
   <header class="top-bar" aria-label="氛围控制">
-    <span class="brand-mark">Noël 2026</span>
+    <span class="brand-mark">Luo Yi · 20</span>
     <div class="top-actions">
-      <button type="button" class="icon-pill" id="music-btn" aria-pressed="false" aria-label="开关圣诞八音盒">
+      <button type="button" class="icon-pill" id="music-btn" aria-pressed="false" aria-label="开关生日音乐">
         <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span id="music-label">八音盒</span>
+        <span id="music-label">音乐</span>
       </button>
       <button type="button" class="icon-pill" id="snow-btn" aria-pressed="true" aria-label="切换落雪大小">
         <span aria-hidden="true">❄</span>
@@ -1207,31 +1190,42 @@
   </header>
 
   <main>
-    <!-- Hero: starlight gathers into a Christmas tree -->
-    <section class="hero" id="hero" aria-label="罗亦的圣诞树">
-      <canvas class="hero-canvas" id="hero-canvas" aria-label="可滑动旋转、轻点放烟火的星光圣诞树"></canvas>
+    <!-- Hero: the birthday cake with 20 candles -->
+    <section class="hero" id="hero" aria-label="罗亦的 20 岁生日蛋糕">
+      <canvas class="hero-canvas" id="hero-canvas" aria-label="插着 20 根蜡烛的生日蛋糕，点一下蛋糕可以吹灭蜡烛"></canvas>
 
       <div class="hero-title" id="hero-title">
+        <p class="hero-kicker">Happy 20th Birthday</p>
         <h1 class="hero-name" aria-label="罗亦"><span aria-hidden="true">罗</span><span aria-hidden="true">亦</span></h1>
-        <p class="hero-blessing">生日快乐 · 天天开心</p>
+        <p class="hero-blessing">20 岁生日快乐 · 天天开心</p>
       </div>
 
       <div class="hero-dock" id="hero-dock">
-        <p class="hero-hint" id="hero-hint" aria-live="polite">滑动旋转 · 轻点放烟火</p>
-        <div class="mood-switcher" role="group" aria-label="切换圣诞树灯色">
+        <p class="hero-hint" id="hero-hint" aria-live="polite">闭上眼许个愿，再吹灭蜡烛</p>
+        <div class="mood-switcher" role="group" aria-label="切换蛋糕口味">
           <button type="button" class="mood-chip" data-mood="spruce" aria-pressed="true">
-            <span class="gem-dot spruce" aria-hidden="true"></span>暖金
+            <span class="gem-dot spruce" aria-hidden="true"></span>香草
           </button>
           <button type="button" class="mood-chip" data-mood="rose" aria-pressed="false">
-            <span class="gem-dot rose" aria-hidden="true"></span>玫瑰
+            <span class="gem-dot rose" aria-hidden="true"></span>草莓
           </button>
           <button type="button" class="mood-chip" data-mood="aurora" aria-pressed="false">
-            <span class="gem-dot aurora" aria-hidden="true"></span>极光
+            <span class="gem-dot aurora" aria-hidden="true"></span>薄荷
           </button>
         </div>
-        <div class="hero-btn-row">
-          <button type="button" class="glow-btn" id="magic-btn">✦ 变个魔法</button>
-          <button type="button" class="ghost-btn" id="firework-btn">放烟火</button>
+        <div class="hero-btn-row row-pre">
+          <button type="button" class="glow-btn" id="blow-btn">吹灭蜡烛</button>
+          <button type="button" class="ghost-btn" id="mic-btn" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+              <rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" />
+              <path d="M3 7.5 C3 10.5 5.2 12.5 8 12.5 C10.8 12.5 13 10.5 13 7.5 M8 12.5 V14.5" />
+            </svg>
+            <span id="mic-label">对着手机吹</span>
+          </button>
+        </div>
+        <div class="hero-btn-row row-post">
+          <button type="button" class="glow-btn" id="replay-btn">✦ 再看一次</button>
+          <button type="button" class="ghost-btn" id="relight-btn">重新点蜡烛</button>
         </div>
       </div>
     </section>
@@ -1252,84 +1246,15 @@
         </svg>
       </div>
 
-      <!-- Capricorn crystal globe -->
-      <section class="chapter" id="capricorn" aria-labelledby="cap-title">
-        <div class="chapter-head">
-          <p class="chapter-latin">Capricornus</p>
-          <h2 class="chapter-title" id="cap-title">树梢摩羯星穹</h2>
-        </div>
-
-        <div class="jewel-panel astro-panel">
-          <div class="globe-wrap" id="globe-wrap">
-            <canvas id="astro-canvas" aria-hidden="true"></canvas>
-
-            <button type="button" class="astro-star-btn" style="left: 20%; top: 43%;" data-star="deneb" aria-pressed="true" aria-label="垒壁阵四">
-              <span class="astro-ring" aria-hidden="true"></span>
-              <span class="astro-core" aria-hidden="true"></span>
-              <span class="astro-tag t-up">垒壁阵四</span>
-            </button>
-            <button type="button" class="astro-star-btn" style="left: 33%; top: 49%;" data-star="nashira" aria-pressed="false" aria-label="垒壁阵三">
-              <span class="astro-ring" aria-hidden="true"></span>
-              <span class="astro-core" aria-hidden="true"></span>
-              <span class="astro-tag t-dn">垒壁阵三</span>
-            </button>
-            <button type="button" class="astro-star-btn" style="left: 42%; top: 71%;" data-star="arc" aria-pressed="false" aria-label="冬至星弧">
-              <span class="astro-ring" aria-hidden="true"></span>
-              <span class="astro-core" aria-hidden="true"></span>
-              <span class="astro-tag t-dn">冬至星弧</span>
-            </button>
-            <button type="button" class="astro-star-btn" style="left: 74%; top: 37%;" data-star="dabih" aria-pressed="false" aria-label="牛宿一">
-              <span class="astro-ring" aria-hidden="true"></span>
-              <span class="astro-core" aria-hidden="true"></span>
-              <span class="astro-tag t-dn">牛宿一</span>
-            </button>
-            <button type="button" class="astro-star-btn" style="left: 80%; top: 26%;" data-star="algedi" aria-pressed="false" aria-label="牛宿二">
-              <span class="astro-ring" aria-hidden="true"></span>
-              <span class="astro-core" aria-hidden="true"></span>
-              <span class="astro-tag t-up">牛宿二</span>
-            </button>
-          </div>
-
-          <div class="astro-readout" aria-live="polite">
-            <p class="astro-poetic-line" id="astro-line">冬夜最深处，自有温柔微光</p>
-            <div class="astro-signet-row">
-              <span class="signet-pill">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--gold);">
-                  <path d="M2.5 4.2 L5.2 10.8 L7.9 4.5 C8.6 3.1 10.6 3.5 10.6 5.2 L10.6 10.8 C10.6 12.6 13.4 12.6 13.4 10.6 C13.4 9.1 11.4 8.8 10.6 9.8" />
-                </svg>
-                摩羯座
-              </span>
-              <span class="signet-pill">✦ ISFP</span>
-              <button type="button" class="signet-btn" id="next-star-btn">下一颗星</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="garland-sep" aria-hidden="true">
-        <svg viewBox="0 0 440 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M8 8 Q110 30 220 12 Q330 30 432 8" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" style="color: var(--gold);" />
-          <g fill="#fff3d1">
-            <circle class="g-bulb" cx="56" cy="18" r="2.6" />
-            <circle class="g-bulb" cx="114" cy="20" r="2.2" />
-            <circle class="g-bulb" cx="172" cy="15" r="2.8" />
-            <circle class="g-bulb" cx="220" cy="12" r="3.3" />
-            <circle class="g-bulb" cx="268" cy="15" r="2.8" />
-            <circle class="g-bulb" cx="326" cy="20" r="2.2" />
-            <circle class="g-bulb" cx="384" cy="18" r="2.6" />
-          </g>
-        </svg>
-      </div>
-
-      <!-- Gifts under the tree -->
+      <!-- Four gifts for twenty -->
       <section class="chapter" id="gifts" aria-labelledby="gifts-title">
         <div class="chapter-head">
-          <p class="chapter-latin">Gifts Beneath the Pine</p>
-          <h2 class="chapter-title" id="gifts-title">树下四份圣诞礼</h2>
+          <p class="chapter-latin">Gifts for Twenty</p>
+          <h2 class="chapter-title" id="gifts-title">二十岁的四份礼物</h2>
         </div>
 
         <div class="gifts-grid">
-          <button type="button" class="gift-tile is-opened" data-gift="0" aria-expanded="true" aria-label="拆开冷杉礼盒">
+          <button type="button" class="gift-tile is-opened" data-gift="0" aria-expanded="true" aria-label="拆开自由礼盒">
             <svg class="gift-art" viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="gb1" x1="0" y1="0" x2="0" y2="1">
@@ -1338,7 +1263,7 @@
               </defs>
               <g class="g-aura">
                 <circle cx="39" cy="20" r="14" fill="#fff0c4" fill-opacity="0.16" />
-                <path d="M39 9 L31 23 H47 Z M39 15 L32 27 H46 Z" fill="#fff3d1" />
+                <path d="M39 8 L41.5 16.5 L50 19 L41.5 21.5 L39 30 L36.5 21.5 L28 19 L36.5 16.5 Z" fill="#fff3d1" />
               </g>
               <rect x="16" y="36" width="46" height="33" rx="6" fill="url(#gb1)" stroke="#f6dd9f" stroke-opacity="0.45" />
               <rect x="35.5" y="36" width="7" height="33" fill="#f3d492" />
@@ -1349,7 +1274,7 @@
                 <path d="M39 28 C46 17 56 19 53 25 C51 29 44 28 39 28 Z" fill="#e6be72" />
               </g>
             </svg>
-            <span class="gift-word">冷杉</span>
+            <span class="gift-word">自由</span>
             <span class="gift-pip" aria-hidden="true"></span>
           </button>
 
@@ -1362,7 +1287,7 @@
               </defs>
               <g class="g-aura">
                 <circle cx="39" cy="20" r="14" fill="#fff0c4" fill-opacity="0.16" />
-                <path d="M39 8 L41.5 16.5 L50 19 L41.5 21.5 L39 30 L36.5 21.5 L28 19 L36.5 16.5 Z" fill="#fff3d1" />
+                <path d="M39 9 L31 23 H47 Z M39 15 L32 27 H46 Z" fill="#fff3d1" />
               </g>
               <rect x="16" y="36" width="46" height="33" rx="6" fill="url(#gb2)" stroke="#f6dd9f" stroke-opacity="0.48" />
               <rect x="35.5" y="36" width="7" height="33" fill="#f3d492" />
@@ -1427,7 +1352,7 @@
         </div>
 
         <div class="jewel-panel gift-banner" aria-live="polite">
-          <p class="gift-blessing-line" id="gift-line">愿你永远拥有留白与自由</p>
+          <p class="gift-blessing-line" id="gift-line">愿二十岁的你，自由又明亮</p>
           <div class="gift-dots" id="gift-dots" aria-hidden="true">
             <span class="on"></span><span></span><span></span><span></span>
           </div>
@@ -1449,27 +1374,95 @@
         </svg>
       </div>
 
-      <!-- Wish star -->
+      <!-- Capricorn globe -->
+      <section class="chapter" id="capricorn" aria-labelledby="cap-title">
+        <div class="chapter-head">
+          <p class="chapter-latin">Capricornus</p>
+          <h2 class="chapter-title" id="cap-title">生日那晚的摩羯星</h2>
+        </div>
+
+        <div class="jewel-panel astro-panel">
+          <div class="globe-wrap" id="globe-wrap">
+            <canvas id="astro-canvas" aria-hidden="true"></canvas>
+
+            <button type="button" class="astro-star-btn" style="left: 20%; top: 43%;" data-star="deneb" aria-pressed="true" aria-label="垒壁阵四">
+              <span class="astro-ring" aria-hidden="true"></span>
+              <span class="astro-core" aria-hidden="true"></span>
+              <span class="astro-tag t-up">垒壁阵四</span>
+            </button>
+            <button type="button" class="astro-star-btn" style="left: 33%; top: 49%;" data-star="nashira" aria-pressed="false" aria-label="垒壁阵三">
+              <span class="astro-ring" aria-hidden="true"></span>
+              <span class="astro-core" aria-hidden="true"></span>
+              <span class="astro-tag t-dn">垒壁阵三</span>
+            </button>
+            <button type="button" class="astro-star-btn" style="left: 42%; top: 71%;" data-star="arc" aria-pressed="false" aria-label="冬至星弧">
+              <span class="astro-ring" aria-hidden="true"></span>
+              <span class="astro-core" aria-hidden="true"></span>
+              <span class="astro-tag t-dn">冬至星弧</span>
+            </button>
+            <button type="button" class="astro-star-btn" style="left: 74%; top: 37%;" data-star="dabih" aria-pressed="false" aria-label="牛宿一">
+              <span class="astro-ring" aria-hidden="true"></span>
+              <span class="astro-core" aria-hidden="true"></span>
+              <span class="astro-tag t-dn">牛宿一</span>
+            </button>
+            <button type="button" class="astro-star-btn" style="left: 80%; top: 26%;" data-star="algedi" aria-pressed="false" aria-label="牛宿二">
+              <span class="astro-ring" aria-hidden="true"></span>
+              <span class="astro-core" aria-hidden="true"></span>
+              <span class="astro-tag t-up">牛宿二</span>
+            </button>
+          </div>
+
+          <div class="astro-readout" aria-live="polite">
+            <p class="astro-poetic-line" id="astro-line">冬夜最深处，自有温柔微光</p>
+            <div class="astro-signet-row">
+              <span class="signet-pill">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--gold);">
+                  <path d="M2.5 4.2 L5.2 10.8 L7.9 4.5 C8.6 3.1 10.6 3.5 10.6 5.2 L10.6 10.8 C10.6 12.6 13.4 12.6 13.4 10.6 C13.4 9.1 11.4 8.8 10.6 9.8" />
+                </svg>
+                摩羯座
+              </span>
+              <span class="signet-pill">✦ ISFP</span>
+              <button type="button" class="signet-btn" id="next-star-btn">下一颗星</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="garland-sep" aria-hidden="true">
+        <svg viewBox="0 0 440 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 8 Q110 30 220 12 Q330 30 432 8" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" style="color: var(--gold);" />
+          <g fill="#fff3d1">
+            <circle class="g-bulb" cx="56" cy="18" r="2.6" />
+            <circle class="g-bulb" cx="114" cy="20" r="2.2" />
+            <circle class="g-bulb" cx="172" cy="15" r="2.8" />
+            <circle class="g-bulb" cx="220" cy="12" r="3.3" />
+            <circle class="g-bulb" cx="268" cy="15" r="2.8" />
+            <circle class="g-bulb" cx="326" cy="20" r="2.2" />
+            <circle class="g-bulb" cx="384" cy="18" r="2.6" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Birthday wish -->
       <section class="chapter" id="wish" aria-labelledby="wish-title">
         <div class="chapter-head">
           <p class="chapter-latin">Make a Wish</p>
-          <h2 class="chapter-title" id="wish-title">许一颗圣诞星</h2>
+          <h2 class="chapter-title" id="wish-title">许一个二十岁的愿望</h2>
         </div>
 
         <div class="jewel-panel wish-panel">
           <form class="wish-form" id="wish-form">
-            <input type="text" class="wish-input" id="wish-input" maxlength="32" autocomplete="off" placeholder="写下心愿，挂上圣诞树…" aria-label="写下你的生日或圣诞心愿" />
-            <button type="submit" class="wish-submit">挂上枝头</button>
+            <input type="text" class="wish-input" id="wish-input" maxlength="32" autocomplete="off" placeholder="写下二十岁的心愿…" aria-label="写下你的生日心愿" />
+            <button type="submit" class="wish-submit">送上星空</button>
           </form>
 
           <div class="wish-quick" aria-label="快捷心愿">
             <button type="button" class="quick-pill" data-wish="天天开心">天天开心</button>
             <button type="button" class="quick-pill" data-wish="自由自在">自由自在</button>
-            <button type="button" class="quick-pill" data-wish="浪漫初雪">浪漫初雪</button>
+            <button type="button" class="quick-pill" data-wish="去看一场初雪">去看一场初雪</button>
           </div>
 
           <div class="wish-stream" id="wish-stream" aria-live="polite"></div>
-          <button type="button" class="back-tree-btn" id="back-tree-btn">✦ 回到树下看许愿星</button>
         </div>
       </section>
     </div>
@@ -1477,7 +1470,7 @@
 
   <footer class="closing">
     <span class="closing-star" aria-hidden="true">✦</span>
-    罗亦　生日快乐，天天开心
+    罗亦　20 岁生日快乐，天天开心
   </footer>
 
   <script>
@@ -1489,8 +1482,35 @@
       const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
       /* ================================================================
-         1. MUSIC BOX (WEB AUDIO)
+         1. MUSIC: Happy Birthday before the wish, Jingle Bells after
       ================================================================ */
+      const SONGS = {
+        birthday: (() => {
+          const B = 520;
+          const s = [
+            [392, 0.75], [392, 0.25], [440, 1, 130.81], [392, 1], [523.25, 1], [493.88, 2, 196],
+            [392, 0.75], [392, 0.25], [440, 1, 196], [392, 1], [587.33, 1], [523.25, 2, 130.81],
+            [392, 0.75], [392, 0.25], [783.99, 1, 130.81], [659.25, 1], [523.25, 1], [493.88, 1, 174.61], [440, 2],
+            [698.46, 0.75], [698.46, 0.25], [659.25, 1, 130.81], [523.25, 1], [587.33, 1, 196], [523.25, 3.4, 130.81]
+          ];
+          return s.map(([f, d, b]) => ({ f, d: d * B, b: b || null, len: 2.4 }));
+        })(),
+        jingle: (() => {
+          const Q = 330;
+          const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33, F5 = 698.46;
+          const C3 = 130.81, F3 = 174.61, G3 = 196;
+          const s = [
+            [E5, 1, C3], [E5, 1], [E5, 2], [E5, 1, C3], [E5, 1], [E5, 2], [E5, 1, C3], [G5, 1], [C5, 1.5], [D5, 0.5], [E5, 4, C3],
+            [F5, 1, F3], [F5, 1], [F5, 1.5], [F5, 0.5], [F5, 1, C3], [E5, 1], [E5, 1], [E5, 0.5], [E5, 0.5],
+            [E5, 1, G3], [D5, 1], [D5, 1], [E5, 1], [D5, 2, G3], [G5, 2],
+            [E5, 1, C3], [E5, 1], [E5, 2], [E5, 1, C3], [E5, 1], [E5, 2], [E5, 1, C3], [G5, 1], [C5, 1.5], [D5, 0.5], [E5, 4, C3],
+            [F5, 1, F3], [F5, 1], [F5, 1.5], [F5, 0.5], [F5, 1, C3], [E5, 1], [E5, 1], [E5, 0.5], [E5, 0.5],
+            [G5, 1, G3], [G5, 1], [F5, 1], [D5, 1], [C5, 5, C3]
+          ];
+          return s.map(([f, d, b]) => ({ f, d: d * Q, b: b || null, len: 1.4 }));
+        })()
+      };
+
       class MusicBox {
         constructor() {
           this.ctx = null;
@@ -1498,15 +1518,7 @@
           this.playing = false;
           this.timer = null;
           this.idx = 0;
-          this.notes = [
-            { f: 523.25, b: 220.00, d: 840 }, { f: 587.33, b: null, d: 420 }, { f: 523.25, b: null, d: 560 },
-            { f: 440.00, b: 174.61, d: 1120 }, { f: 523.25, b: 261.63, d: 840 }, { f: 587.33, b: null, d: 420 },
-            { f: 523.25, b: null, d: 560 }, { f: 440.00, b: 174.61, d: 1120 }, { f: 783.99, b: 196.00, d: 840 },
-            { f: 783.99, b: null, d: 420 }, { f: 659.25, b: 261.63, d: 1120 }, { f: 698.46, b: 174.61, d: 840 },
-            { f: 698.46, b: null, d: 420 }, { f: 523.25, b: 220.00, d: 1120 }, { f: 587.33, b: 233.08, d: 700 },
-            { f: 587.33, b: null, d: 400 }, { f: 698.46, b: 174.61, d: 700 }, { f: 659.25, b: null, d: 400 },
-            { f: 587.33, b: 233.08, d: 560 }, { f: 523.25, b: 261.63, d: 880 }, { f: 440.00, b: 174.61, d: 1360 }
-          ];
+          this.song = "birthday";
         }
 
         ensure() {
@@ -1518,13 +1530,13 @@
             this.master.gain.value = 0.22;
             const lpf = this.ctx.createBiquadFilter();
             lpf.type = "lowpass";
-            lpf.frequency.value = 2300;
+            lpf.frequency.value = 2400;
             const delay = this.ctx.createDelay(1.0);
-            delay.delayTime.value = 0.34;
+            delay.delayTime.value = 0.3;
             const fb = this.ctx.createGain();
-            fb.gain.value = 0.27;
+            fb.gain.value = 0.24;
             const wet = this.ctx.createGain();
-            wet.gain.value = 0.26;
+            wet.gain.value = 0.24;
             this.master.connect(lpf);
             lpf.connect(this.ctx.destination);
             lpf.connect(delay);
@@ -1566,7 +1578,7 @@
 
         chime(freq) {
           if (!this.ctx) return;
-          this.bell(freq, 1.5, 0.16, 0);
+          this.bell(freq, 1.4, 0.15, 0);
         }
 
         chord(freqs) {
@@ -1576,11 +1588,21 @@
 
         step() {
           if (!this.playing) return;
-          const n = this.notes[this.idx % this.notes.length];
-          this.bell(n.f, 2.4, 0.21);
-          if (n.b) this.bell(n.b, 3.0, 0.12);
+          const notes = SONGS[this.song];
+          const n = notes[this.idx % notes.length];
+          this.bell(n.f, n.len, 0.21);
+          if (n.b) this.bell(n.b, 2.6, 0.12);
           this.idx += 1;
           this.timer = window.setTimeout(() => this.step(), n.d);
+        }
+
+        setSong(name) {
+          this.song = name;
+          this.idx = 0;
+          if (this.playing) {
+            window.clearTimeout(this.timer);
+            this.timer = window.setTimeout(() => this.step(), 300);
+          }
         }
 
         toggle() {
@@ -1602,41 +1624,62 @@
 
       function syncMusicBtn(on) {
         musicBtn.setAttribute("aria-pressed", String(on));
-        musicLabel.textContent = on ? "轻响中" : "八音盒";
+        musicLabel.textContent = on ? "播放中" : "音乐";
       }
 
       musicBtn.addEventListener("click", () => syncMusicBtn(music.toggle()));
 
       /* ================================================================
-         2. PALETTES (no violet)
+         2. PALETTES (cake flavors double as page themes; no violet)
       ================================================================ */
       const MOODS = {
         spruce: {
-          pcols: ["255, 204, 118", "255, 244, 222", "92, 210, 150", "255, 72, 98", "255, 150, 70"],
+          pcols: ["255, 204, 118", "255, 244, 222", "120, 214, 170", "255, 86, 108", "255, 160, 80"],
           starGlow: "255, 226, 150",
-          auroraA: "36, 128, 96",
+          auroraA: "60, 120, 90",
           auroraB: "238, 198, 118",
           spark: "255, 236, 182",
-          sparkAlt: "245, 132, 148",
-          snow: "248, 244, 238"
+          sparkAlt: "255, 140, 156",
+          snow: "248, 244, 238",
+          cake: {
+            bodyA: "#fdf3e3", bodyB: "#e3c8a2",
+            glaze: "#cf8f4c", glazeHi: "#e9b26e",
+            frost: "#fff8ec", frostShade: "#ead6b8",
+            pearl: "#f3cf7a", script: "#a7702a",
+            candles: [["#fff6e4", "#e2a94f"], ["#f8c9d0", "#ffffff"], ["#c6ead8", "#ffffff"], ["#fbe2a6", "#ffffff"]]
+          }
         },
         rose: {
-          pcols: ["255, 198, 178", "255, 240, 238", "240, 126, 158", "255, 62, 108", "255, 196, 128"],
+          pcols: ["255, 200, 180", "255, 242, 240", "255, 150, 176", "255, 66, 110", "255, 198, 130"],
           starGlow: "255, 214, 206",
           auroraA: "168, 56, 78",
           auroraB: "248, 196, 174",
-          spark: "255, 224, 216",
-          sparkAlt: "248, 142, 160",
-          snow: "253, 243, 242"
+          spark: "255, 226, 218",
+          sparkAlt: "255, 120, 150",
+          snow: "253, 243, 242",
+          cake: {
+            bodyA: "#ffeef2", bodyB: "#eeb0bf",
+            glaze: "#cf3a5a", glazeHi: "#ea6c86",
+            frost: "#fff5f7", frostShade: "#f2cdd6",
+            pearl: "#fff1e4", script: "#b02e4b",
+            candles: [["#ffffff", "#e85671"], ["#ffd3dc", "#ffffff"], ["#ffeab8", "#ffffff"], ["#f6a9b9", "#ffffff"]]
+          }
         },
         aurora: {
-          pcols: ["146, 236, 226", "236, 252, 255", "60, 206, 188", "255, 214, 140", "104, 168, 255"],
+          pcols: ["150, 236, 226", "238, 252, 255", "90, 214, 196", "255, 214, 140", "120, 180, 255"],
           starGlow: "190, 248, 242",
           auroraA: "48, 168, 162",
           auroraB: "152, 224, 238",
-          spark: "212, 254, 248",
-          sparkAlt: "248, 232, 178",
-          snow: "240, 250, 253"
+          spark: "214, 254, 248",
+          sparkAlt: "255, 232, 178",
+          snow: "240, 250, 253",
+          cake: {
+            bodyA: "#f0fcf9", bodyB: "#b6e1d7",
+            glaze: "#f7fbfd", glazeHi: "#ffffff",
+            frost: "#bfeee3", frostShade: "#86cfc0",
+            pearl: "#ffe7ad", script: "#2d8c80",
+            candles: [["#ffffff", "#4fbfb0"], ["#c2efe7", "#ffffff"], ["#ffe8b4", "#ffffff"], ["#d2e7ff", "#ffffff"]]
+          }
         }
       };
 
@@ -1658,11 +1701,8 @@
       }
 
       const sprites = {};
-      const starSprites = {};
-      Object.keys(MOODS).forEach((k) => {
-        sprites[k] = MOODS[k].pcols.map(makeSprite);
-        starSprites[k] = makeSprite(MOODS[k].starGlow);
-      });
+      Object.keys(MOODS).forEach((k) => { sprites[k] = MOODS[k].pcols.map(makeSprite); });
+      const flameSprite = makeSprite("255, 190, 100");
 
       function drawFourStar(ctx, cx, cy, outR, inR, fill) {
         ctx.save();
@@ -1680,8 +1720,23 @@
         ctx.restore();
       }
 
+      function rrect(g, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        g.beginPath();
+        g.moveTo(x + rr, y);
+        g.lineTo(x + w - rr, y);
+        g.arcTo(x + w, y, x + w, y + rr, rr);
+        g.lineTo(x + w, y + h - rr);
+        g.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+        g.lineTo(x + rr, y + h);
+        g.arcTo(x, y + h, x, y + h - rr, rr);
+        g.lineTo(x, y + rr);
+        g.arcTo(x, y, x + rr, y, rr);
+        g.closePath();
+      }
+
       /* ================================================================
-         3. SKY (aurora, stars, snow) + FX (fireworks, rockets, trails)
+         3. SKY + FX (fireworks, rockets, confetti)
       ================================================================ */
       const skyCanvas = document.getElementById("sky-canvas");
       const skyCtx = skyCanvas.getContext("2d");
@@ -1695,6 +1750,8 @@
       const fxSparks = [];
       const fxComets = [];
       const rockets = [];
+      const confetti = [];
+      let fxFlash = 0;
 
       function resizeFull() {
         W = window.innerWidth;
@@ -1714,7 +1771,7 @@
         for (let i = 0; i < n; i++) {
           bgStars.push({ x: Math.random() * W, y: Math.random() * H * 0.8, r: rnd(0.6, 1.8), a: rnd(0.16, 0.58), spd: rnd(0.012, 0.036), ph: Math.random() * 6.28 });
         }
-        setSnowCount(heavySnow ? 80 : 34);
+        setSnowCount(heavySnow ? 70 : 30);
       }
 
       function setSnowCount(target) {
@@ -1733,14 +1790,11 @@
           const speed = (0.45 + Math.random() * 0.85) * spread;
           fxSparks.push({
             x: cx, y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 0.9,
-            drag: 0.966, grav: 0.042,
-            r: rnd(1.4, 3.6),
+            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.9,
+            drag: 0.966, grav: 0.042, r: rnd(1.4, 3.6),
             life: 1, decay: rnd(0.012, 0.025),
             rgb: rgb || (i % 4 === 0 ? m.sparkAlt : m.spark),
-            star: i % 5 === 0,
-            flicker: false
+            star: i % 5 === 0, flicker: false
           });
         }
       }
@@ -1751,16 +1805,35 @@
           const d = Math.random() * radius;
           fxSparks.push({
             x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d,
-            vx: rnd(-0.3, 0.3), vy: rnd(-0.2, 0.4),
-            drag: 0.97, grav: 0.02, r: rnd(1, 2.2),
-            life: 1, decay: rnd(0.02, 0.04),
-            rgb: "255, 252, 240", star: false, flicker: true
+            vx: rnd(-0.3, 0.3), vy: rnd(-0.2, 0.4), drag: 0.97, grav: 0.02, r: rnd(1, 2.2),
+            life: 1, decay: rnd(0.02, 0.04), rgb: "255, 252, 240", star: false, flicker: true
           });
         }
       }
 
       function launchRocket(x0, x1, y1, rgb) {
         rockets.push({ x0, y0: H + 12, x1, y1, p: 0, spd: rnd(0.017, 0.023), rgb });
+      }
+
+      const CONFETTI_COLORS = ["#ff5a7a", "#ffd36e", "#7fe0c3", "#ffffff", "#6fb6ff", "#ff9f43", "#ffb3c7", "#f6e7a8"];
+
+      function confettiBurst(x, y, dir, count) {
+        for (let i = 0; i < count; i++) {
+          const a = dir + rnd(-0.42, 0.42);
+          const sp = rnd(9, 18) * (H / 844 * 0.6 + 0.4);
+          confetti.push({
+            x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            w: rnd(5, 9), h: rnd(8, 14), rot: Math.random() * 6.28, vr: rnd(-0.25, 0.25),
+            tilt: Math.random() * 6.28, vt: rnd(0.08, 0.22),
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]
+          });
+        }
+      }
+
+      function confettiCannons() {
+        if (reduced) return;
+        confettiBurst(-10, H + 10, -Math.PI / 3, 90);
+        confettiBurst(W + 10, H + 10, -Math.PI * 2 / 3, 90);
       }
 
       function launchWishComet(startX, startY) {
@@ -1782,11 +1855,11 @@
         heavySnow = !heavySnow;
         snowBtn.setAttribute("aria-pressed", String(heavySnow));
         snowLabel.textContent = heavySnow ? "初雪" : "微雪";
-        setSnowCount(heavySnow ? 80 : 34);
+        setSnowCount(heavySnow ? 70 : 30);
       });
 
       /* ================================================================
-         4. HERO PARTICLE ENGINE: scatter → tree → 罗亦 → 生日快乐 → heart
+         4. HERO LAYOUT, CAKE AND CANDLES
       ================================================================ */
       const hero = document.getElementById("hero");
       const heroTitle = document.getElementById("hero-title");
@@ -1795,37 +1868,437 @@
       const hCtx = hCanvas.getContext("2d");
       const hintEl = document.getElementById("hero-hint");
 
-      let HW = 0, HH = 0, HCX = 0, HCY = 0, TREE_H = 0, MAX_R = 0, FOV = 600, HEART_S = 100;
-      const TILT = 0.17, COS_T = Math.cos(TILT), SIN_T = Math.sin(TILT);
-      let sceneAngle = 0.4, sceneVel = 0;
-      let shape = "scatter", morphStart = -1e9, morphSwirl = 0, starDelay = 1500;
-      let treeW = 0, starA = 0, starFlash = 0, starScreenY = 0;
-      const textPts = { name: [], birthday: [] };
-      let lastTextW = 0;
-      const P = [];
-      const wishStars = [];
-      let TX = 0, TY = 0, TZ = 0, TS = 0, TA = 0;
+      let HW = 0, HH = 0, HCX = 0, HCY = 0, TEXT_H = 200, FOV = 600, HEART_S = 100;
+      const CK = {};
+      let cakeIn = 0;
+      let cakeShift = 0;
+      let curOff = 0;
+      let layoutDone = false;
 
-      function tierR(t) {
-        const f = (t * 6) % 1;
-        return t * (0.68 + 0.32 * Math.pow(f, 0.75));
+      function makeDrips(n, lmax) {
+        const arr = [];
+        for (let i = 0; i < n; i++) {
+          arr.push({ th: Math.PI * (0.06 + ((i + rnd(0.15, 0.85)) / n) * 0.88), w: rnd(0.07, 0.11), l: rnd(0.14, lmax) });
+        }
+        return arr;
       }
 
-      function sampleText(str, maxW, maxH) {
+      const dripsB = makeDrips(13, 0.34);
+      const dripsT = makeDrips(10, 0.5);
+
+      const candles = [];
+      (function buildCandles() {
+        for (let i = 0; i < 12; i++) candles.push({ a: (i / 12) * Math.PI * 2 + 0.12, r: 0.78 });
+        for (let i = 0; i < 8; i++) candles.push({ a: (i / 8) * Math.PI * 2 + 0.4, r: 0.4 });
+        candles.forEach((c, i) => {
+          c.ph = Math.random() * 6.28;
+          c.hv = rnd(0.93, 1.06);
+          c.col = i % 4;
+          c.f = 0;
+          c.target = 0;
+          c.xn = Math.cos(c.a) * c.r;
+          c.zn = Math.sin(c.a) * c.r;
+          c.sx = 0;
+          c.sy = 0;
+        });
+      })();
+      const drawOrder = candles.slice().sort((a, b) => a.zn - b.zn);
+      const lightOrder = candles.slice().sort((a, b) => (a.r === b.r ? a.xn - b.xn : b.r - a.r));
+      const smoke = [];
+
+      function layoutHero() {
+        HW = Math.max(300, hero.clientWidth);
+        HH = Math.max(500, hero.clientHeight);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        hCanvas.width = Math.floor(HW * dpr);
+        hCanvas.height = Math.floor(HH * dpr);
+        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const titleBottom = heroTitle.offsetTop + heroTitle.offsetHeight;
+        const dockTop = heroDock.offsetTop;
+        const avail = Math.max(220, dockTop - titleBottom - 30);
+        const cakeW = Math.min(HW * 0.8, 340, (avail * 0.64) / 0.96);
+
+        CK.w = cakeW;
+        CK.cx = HW / 2;
+        CK.rxB = cakeW * 0.5;
+        CK.ryB = CK.rxB * 0.3;
+        CK.hB = cakeW * 0.25;
+        CK.rxT = cakeW * 0.35;
+        CK.ryT = CK.rxT * 0.3;
+        CK.hT = cakeW * 0.19;
+        CK.baseY = dockTop - CK.ryB * 1.25 - 6;
+        CK.bTopY = CK.baseY - 6 - CK.hB;
+        CK.tTopY = CK.bTopY - CK.hT;
+        CK.CH = cakeW * 0.115;
+        CK.CW = Math.max(4.5, cakeW * 0.021);
+        CK.top = CK.tTopY - CK.ryT - CK.CH - cakeW * 0.08;
+
+        // Before the wish the cake sits centred in the free space; after it, it settles lower to make room above.
+        const gapTop = CK.top - titleBottom;
+        const gapBottom = dockTop - (CK.baseY + CK.ryB * 1.2);
+        CK.shiftUp = Math.min(0, -(gapTop - (gapTop + gapBottom) / 2));
+        if (!layoutDone) {
+          cakeShift = CK.shiftUp;
+          layoutDone = true;
+        }
+
+        const textTop = 74;
+        const textBottom = CK.top - 8;
+        HCX = HW / 2;
+        HCY = (textTop + textBottom) / 2;
+        TEXT_H = Math.max(120, textBottom - textTop);
+        FOV = 600;
+        HEART_S = Math.min(TEXT_H * 0.36, HW * 0.4);
+      }
+
+      function drawTier(cx, topY, rx, ry, h, c, drips) {
+        const g = hCtx;
+        g.beginPath();
+        g.moveTo(cx - rx, topY);
+        g.lineTo(cx - rx, topY + h);
+        g.ellipse(cx, topY + h, rx, ry, 0, Math.PI, 0, true);
+        g.lineTo(cx + rx, topY);
+        g.ellipse(cx, topY, rx, ry, 0, 0, Math.PI, false);
+        g.closePath();
+        const bg = g.createLinearGradient(cx - rx, 0, cx + rx, 0);
+        bg.addColorStop(0, c.bodyB);
+        bg.addColorStop(0.3, c.bodyA);
+        bg.addColorStop(0.62, c.bodyA);
+        bg.addColorStop(1, c.bodyB);
+        g.fillStyle = bg;
+        g.fill();
+        const vg = g.createLinearGradient(0, topY, 0, topY + h + ry);
+        vg.addColorStop(0, "rgba(255, 255, 255, 0)");
+        vg.addColorStop(1, "rgba(60, 30, 20, 0.16)");
+        g.fillStyle = vg;
+        g.fill();
+
+        // pearls along the bottom edge
+        const pn = 18;
+        for (let k = 0; k < pn; k++) {
+          const th = Math.PI - ((k + 0.5) / pn) * Math.PI;
+          const x = cx + Math.cos(th) * rx * 0.985;
+          const y = topY + h + Math.sin(th) * ry - 2.4;
+          const pr = rx * 0.03;
+          const pg = g.createRadialGradient(x - pr * 0.35, y - pr * 0.4, pr * 0.1, x, y, pr);
+          pg.addColorStop(0, "#ffffff");
+          pg.addColorStop(0.5, c.pearl);
+          pg.addColorStop(1, "rgba(0, 0, 0, 0.25)");
+          g.fillStyle = pg;
+          g.beginPath();
+          g.arc(x, y, pr, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // glazed top
+        g.beginPath();
+        g.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2);
+        const tg = g.createLinearGradient(0, topY - ry, 0, topY + ry);
+        tg.addColorStop(0, c.glazeHi);
+        tg.addColorStop(1, c.glaze);
+        g.fillStyle = tg;
+        g.fill();
+
+        // glaze band and drips
+        const band = h * 0.1;
+        g.beginPath();
+        for (let k = 0; k <= 28; k++) {
+          const th = Math.PI - (k / 28) * Math.PI;
+          const x = cx + Math.cos(th) * rx;
+          const y = topY + Math.sin(th) * ry;
+          if (k === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        for (let k = 28; k >= 0; k--) {
+          const th = Math.PI - (k / 28) * Math.PI;
+          g.lineTo(cx + Math.cos(th) * rx, topY + Math.sin(th) * ry + band);
+        }
+        g.closePath();
+        g.fillStyle = c.glaze;
+        g.fill();
+
+        for (let i = 0; i < drips.length; i++) {
+          const d = drips[i];
+          const x = cx + Math.cos(d.th) * rx;
+          const y = topY + Math.sin(d.th) * ry;
+          const w = d.w * rx;
+          const L = d.l * h;
+          rrect(g, x - w / 2, y, w, L, w / 2);
+          g.fillStyle = c.glaze;
+          g.fill();
+          g.fillStyle = "rgba(255, 255, 255, 0.24)";
+          g.fillRect(x - w * 0.28, y + band * 0.6, w * 0.16, L * 0.55);
+        }
+
+        g.beginPath();
+        g.ellipse(cx - rx * 0.2, topY - ry * 0.22, rx * 0.55, ry * 0.38, 0, 0, Math.PI * 2);
+        g.fillStyle = "rgba(255, 255, 255, 0.13)";
+        g.fill();
+      }
+
+      function drawRosettes(cx, cy, rx, ry, n, c, part, size) {
+        const g = hCtx;
+        for (let k = 0; k < n; k++) {
+          const th = (k / n) * Math.PI * 2 + 0.13;
+          const s = Math.sin(th);
+          if (part === "back" && s >= 0) continue;
+          if (part === "front" && s < 0) continue;
+          const x = cx + Math.cos(th) * rx;
+          const y = cy + s * ry;
+          const r = size * (0.9 + 0.1 * s);
+          const rg = g.createRadialGradient(x - r * 0.3, y - r * 0.45, r * 0.1, x, y, r);
+          rg.addColorStop(0, "#ffffff");
+          rg.addColorStop(0.55, c.frost);
+          rg.addColorStop(1, c.frostShade);
+          g.fillStyle = rg;
+          g.beginPath();
+          g.arc(x, y, r, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = "rgba(0, 0, 0, 0.08)";
+          g.lineWidth = 1;
+          g.beginPath();
+          g.arc(x, y - r * 0.05, r * 0.55, Math.PI * 0.1, Math.PI * 1.6);
+          g.stroke();
+        }
+      }
+
+      function drawHolly(x, y, s) {
+        const g = hCtx;
+        g.save();
+        g.translate(x, y);
+        [[-0.55, -1], [0.5, 1]].forEach(([rot, dir]) => {
+          g.save();
+          g.rotate(rot);
+          g.beginPath();
+          g.ellipse(dir * s * 0.9, 0, s, s * 0.42, 0, 0, Math.PI * 2);
+          g.fillStyle = "#2f7d52";
+          g.fill();
+          g.strokeStyle = "rgba(200, 255, 220, 0.35)";
+          g.lineWidth = 0.8;
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.lineTo(dir * s * 1.7, 0);
+          g.stroke();
+          g.restore();
+        });
+        [[-0.25, -0.3], [0.3, -0.35], [0.02, 0.15]].forEach(([bx, by]) => {
+          const px = bx * s * 1.2, py = by * s * 1.2;
+          const bg = g.createRadialGradient(px - s * 0.12, py - s * 0.12, 0, px, py, s * 0.36);
+          bg.addColorStop(0, "#ff8a9a");
+          bg.addColorStop(0.5, "#d6283f");
+          bg.addColorStop(1, "#7c0f1f");
+          g.fillStyle = bg;
+          g.beginPath();
+          g.arc(px, py, s * 0.36, 0, Math.PI * 2);
+          g.fill();
+        });
+        g.restore();
+      }
+
+      let windLevel = 0;
+
+      function drawCandle(cd, now, c, off) {
+        const g = hCtx;
+        const depth = (cd.zn + 1) / 2;
+        const s = 0.9 + 0.12 * depth;
+        const x = CK.cx + cd.xn * CK.rxT;
+        const y = CK.tTopY + cd.zn * CK.ryT;
+        const w = CK.CW * s;
+        const h = CK.CH * s * cd.hv;
+        const [body, stripe] = c.candles[cd.col];
+
+        rrect(g, x - w / 2, y - h, w, h, w * 0.35);
+        g.fillStyle = body;
+        g.fill();
+        g.save();
+        g.clip();
+        g.strokeStyle = stripe;
+        g.lineWidth = w * 0.34;
+        g.beginPath();
+        for (let yy = y - h - w; yy < y + w * 2; yy += w * 1.25) {
+          g.moveTo(x - w, yy + w * 0.9);
+          g.lineTo(x + w, yy - w * 0.3);
+        }
+        g.stroke();
+        const sh = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+        sh.addColorStop(0, "rgba(0, 0, 0, 0.2)");
+        sh.addColorStop(0.35, "rgba(255, 255, 255, 0.22)");
+        sh.addColorStop(1, "rgba(0, 0, 0, 0.24)");
+        g.fillStyle = sh;
+        g.fillRect(x - w, y - h - 2, w * 2, h + 4);
+        g.restore();
+
+        const tipY = y - h - w * 0.75;
+        g.strokeStyle = "#3a2a20";
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(x, y - h);
+        g.lineTo(x + 0.4, tipY);
+        g.stroke();
+
+        cd.sx = x;
+        cd.sy = tipY - CK.CH * 0.2 + off;
+
+        if (cd.f > 0.02) {
+          const flick = 0.88 + 0.12 * Math.sin(now * 0.018 + cd.ph) + 0.06 * Math.sin(now * 0.047 + cd.ph * 2);
+          const fh = CK.CH * 0.46 * s * cd.f * flick;
+          const fw = Math.max(3, w * 0.72) * Math.min(1, cd.f * 1.2);
+          const lean = (Math.sin(now * 0.01 + cd.ph) * 0.8 + windLevel * 5) * cd.f;
+          g.beginPath();
+          g.moveTo(x + lean, tipY - fh);
+          g.bezierCurveTo(x + fw + lean * 0.5, tipY - fh * 0.45, x + fw * 0.9, tipY, x, tipY + 1);
+          g.bezierCurveTo(x - fw * 0.9, tipY, x - fw + lean * 0.5, tipY - fh * 0.45, x + lean, tipY - fh);
+          const fg = g.createRadialGradient(x, tipY - fh * 0.28, 0, x, tipY - fh * 0.28, fh * 0.75);
+          fg.addColorStop(0, "#fffef4");
+          fg.addColorStop(0.35, "#ffe486");
+          fg.addColorStop(0.75, "#ff9a3a");
+          fg.addColorStop(1, "rgba(255, 90, 40, 0)");
+          g.fillStyle = fg;
+          g.fill();
+          g.fillStyle = "rgba(120, 170, 255, 0.45)";
+          g.beginPath();
+          g.ellipse(x, tipY - 1, fw * 0.35, fw * 0.25, 0, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+
+      function drawCake(now) {
+        if (cakeIn <= 0.001) return;
+        const e = 1 - Math.pow(1 - cakeIn, 3);
+        const off = (1 - e) * 70 + cakeShift;
+        curOff = off;
+        const c = MOODS[moodKey].cake;
+        const g = hCtx;
+        const { cx, baseY, rxB, ryB, hB, rxT, ryT, hT, bTopY, tTopY } = CK;
+        const lit = candles.reduce((sum, cd) => sum + cd.f, 0) / candles.length;
+
+        g.save();
+        g.globalAlpha = Math.min(1, cakeIn * 1.4);
+        g.translate(0, off);
+
+        // warm light from the candles falling on the scene
+        if (lit > 0.01) {
+          g.globalCompositeOperation = "lighter";
+          const lg = g.createRadialGradient(cx, tTopY - CK.CH, 0, cx, tTopY - CK.CH, CK.w * 1.1);
+          lg.addColorStop(0, `rgba(255, 190, 110, ${0.26 * lit})`);
+          lg.addColorStop(0.5, `rgba(255, 160, 80, ${0.08 * lit})`);
+          lg.addColorStop(1, "rgba(0, 0, 0, 0)");
+          g.fillStyle = lg;
+          g.fillRect(cx - CK.w * 1.2, tTopY - CK.w * 1.2, CK.w * 2.4, CK.w * 2.4);
+          g.globalCompositeOperation = "source-over";
+        }
+
+        // shadow and plate
+        g.save();
+        g.translate(cx, baseY + ryB * 0.5);
+        g.scale(1, 0.28);
+        const shg = g.createRadialGradient(0, 0, 0, 0, 0, rxB * 1.35);
+        shg.addColorStop(0, "rgba(0, 0, 0, 0.5)");
+        shg.addColorStop(1, "rgba(0, 0, 0, 0)");
+        g.fillStyle = shg;
+        g.beginPath();
+        g.arc(0, 0, rxB * 1.35, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        g.beginPath();
+        g.ellipse(cx, baseY, rxB * 1.16, ryB * 1.16, 0, 0, Math.PI * 2);
+        const plg = g.createLinearGradient(cx - rxB, 0, cx + rxB, 0);
+        plg.addColorStop(0, "#9c7334");
+        plg.addColorStop(0.35, "#f7e2a8");
+        plg.addColorStop(0.7, "#d8b066");
+        plg.addColorStop(1, "#8a6328");
+        g.fillStyle = plg;
+        g.fill();
+        g.beginPath();
+        g.ellipse(cx, baseY - 2, rxB * 1.08, ryB * 1.06, 0, 0, Math.PI * 2);
+        g.fillStyle = "rgba(255, 246, 214, 0.35)";
+        g.fill();
+
+        // bottom tier
+        drawTier(cx, bTopY, rxB, ryB, hB, c, dripsB);
+        drawRosettes(cx, bTopY, rxB * 0.9, ryB * 0.9, 20, c, "all", rxB * 0.07);
+
+        g.font = `italic ${Math.round(rxB * 0.15)}px "Baskerville", "Didot", Georgia, serif`;
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        const scriptY = bTopY + ryB + hB * 0.6;
+        g.fillStyle = "rgba(255, 255, 255, 0.5)";
+        g.fillText("Happy Birthday", cx + 0.8, scriptY + 0.8);
+        g.fillStyle = c.script;
+        g.fillText("Happy Birthday", cx, scriptY);
+
+        // top tier
+        drawTier(cx, tTopY, rxT, ryT, hT, c, dripsT);
+        drawHolly(cx - rxB * 0.62, bTopY + ryB * 0.74, rxB * 0.085);
+
+        drawRosettes(cx, tTopY, rxT * 0.93, ryT * 0.93, 16, c, "back", rxT * 0.075);
+        for (let i = 0; i < drawOrder.length; i++) drawCandle(drawOrder[i], now, c, off);
+        drawRosettes(cx, tTopY, rxT * 0.93, ryT * 0.93, 16, c, "front", rxT * 0.075);
+
+        // smoke
+        for (let i = smoke.length - 1; i >= 0; i--) {
+          const p = smoke[i];
+          p.x += p.vx + Math.sin(now * 0.004 + p.ph) * 0.25;
+          p.y += p.vy;
+          p.life -= p.decay;
+          if (p.life <= 0) { smoke.splice(i, 1); continue; }
+          const r = p.r + (1 - p.life) * 10;
+          g.fillStyle = `rgba(225, 225, 230, ${0.22 * p.life})`;
+          g.beginPath();
+          g.arc(p.x, p.y, r, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // flame glow
+        g.globalCompositeOperation = "lighter";
+        for (let i = 0; i < candles.length; i++) {
+          const cd = candles[i];
+          if (cd.f < 0.03) continue;
+          const gr = CK.CH * 1.05 * cd.f;
+          g.globalAlpha = 0.6 * cd.f * Math.min(1, cakeIn * 1.4);
+          g.drawImage(flameSprite, cd.sx - gr, cd.sy - off - gr, gr * 2, gr * 2);
+        }
+        g.restore();
+      }
+
+      function emitSmoke(cd) {
+        for (let i = 0; i < 9; i++) {
+          smoke.push({ x: cd.sx + rnd(-1.5, 1.5), y: cd.sy - curOff + rnd(0, 4), vx: rnd(-0.18, 0.18), vy: rnd(-0.75, -0.4), r: rnd(1.5, 3), life: 1, decay: rnd(0.01, 0.016), ph: Math.random() * 6.28 });
+        }
+      }
+
+      function cakeContains(x, y) {
+        return x > CK.cx - CK.rxB * 1.15 && x < CK.cx + CK.rxB * 1.15 && y > CK.top - 20 + curOff && y < CK.baseY + CK.ryB * 1.2 + curOff;
+      }
+
+      /* ================================================================
+         5. PARTICLES: ambient sparkles → "20" → 生日快乐 → 罗亦 → heart
+      ================================================================ */
+      const textPts = { n20: [], birthday: [], name: [] };
+      let lastTextKey = "";
+      const P = [];
+      let shape = "scatter", morphStart = -1e9, morphSwirl = 0;
+      let TX = 0, TY = 0, TZ = 0, TS = 0, TA = 0;
+
+      function sampleText(str, maxW, maxH, font) {
         const w = Math.max(40, Math.ceil(maxW));
         const h = Math.max(40, Math.ceil(maxH));
         const c = document.createElement("canvas");
         c.width = w;
         c.height = h;
         const g = c.getContext("2d");
-        const fs = Math.min(h * 0.9, (w / str.length) * 0.95);
-        g.font = `700 ${fs}px "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif`;
+        const fs = Math.min(h * 0.9, (w / str.length) * (font === "latin" ? 1.5 : 0.95));
+        g.font = font === "latin"
+          ? `700 ${fs}px "Baskerville", "Georgia", "Times New Roman", serif`
+          : `700 ${fs}px "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif`;
         g.textAlign = "center";
         g.textBaseline = "middle";
         g.fillStyle = "#fff";
-        g.fillText(str, w / 2, h / 2);
+        g.fillText(str, w / 2, h / 2 + (font === "latin" ? fs * 0.04 : 0));
         const data = g.getImageData(0, 0, w, h).data;
-        const step = Math.max(2, Math.round(fs / 42));
+        const step = Math.max(2, Math.round(fs / 46));
         const pts = [];
         for (let y = 0; y < h; y += step) {
           for (let x = 0; x < w; x += step) {
@@ -1841,85 +2314,24 @@
         return pts;
       }
 
-      function layoutHero() {
-        HW = Math.max(300, hero.clientWidth);
-        HH = Math.max(500, hero.clientHeight);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        hCanvas.width = Math.floor(HW * dpr);
-        hCanvas.height = Math.floor(HH * dpr);
-        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const titleBottom = heroTitle.offsetTop + heroTitle.offsetHeight;
-        const dockTop = heroDock.offsetTop;
-        const avail = Math.max(260, dockTop - titleBottom);
-        HCX = HW / 2;
-        TREE_H = Math.min(avail * 0.8, HW * 1.25, 560);
-        HCY = titleBottom + avail / 2 + avail * 0.03;
-        MAX_R = Math.min(HW * 0.36, TREE_H * 0.42);
-        FOV = MAX_R * 4.6;
-        HEART_S = MAX_R * 1.2;
-
-        if (Math.abs(HW - lastTextW) > 2) {
-          lastTextW = HW;
-          textPts.name = sampleText("罗亦", Math.min(HW * 0.8, 480), TREE_H * 0.52);
-          textPts.birthday = sampleText("生日快乐", Math.min(HW * 0.92, 640), TREE_H * 0.34);
-        }
+      function sampleAllText() {
+        const key = `${Math.round(HW)}x${Math.round(TEXT_H)}`;
+        if (key === lastTextKey) return;
+        lastTextKey = key;
+        textPts.n20 = sampleText("20", Math.min(HW * 0.72, 440), TEXT_H * 0.92, "latin");
+        textPts.birthday = sampleText("生日快乐", Math.min(HW * 0.92, 640), TEXT_H * 0.36, "cjk");
+        textPts.name = sampleText("罗亦", Math.min(HW * 0.78, 460), TEXT_H * 0.6, "cjk");
       }
 
       function buildParticles() {
         P.length = 0;
-        const N = HW < 640 ? 1800 : 2600;
+        const N = HW < 640 ? 1500 : 2100;
         for (let i = 0; i < N; i++) {
-          const u = i / N;
           const p = { i, ph: Math.random() * 6.28, tws: rnd(0.0015, 0.0042), swd: rnd(0.7, 1.3) };
-          if (u < 0.5) {
-            p.k = "leaf";
-            p.tt = 0.03 + 0.97 * Math.sqrt(Math.random());
-            p.ang = Math.random() * 6.28;
-            p.rf = tierR(p.tt) * (0.5 + 0.5 * Math.sqrt(Math.random()));
-            p.col = Math.random() < 0.66 ? 2 : 1;
-            p.ts = rnd(4.2, 6.8);
-            p.al = 0.58;
-          } else if (u < 0.76) {
-            p.k = "garland";
-            const s = Math.random();
-            const sp = Math.random() < 0.5 ? 0 : 1;
-            p.tt = 0.04 + 0.94 * s;
-            p.ang = s * Math.PI * 2 * 5.2 + sp * Math.PI;
-            p.rf = p.tt * 0.98 + rnd(-0.012, 0.012);
-            p.col = Math.random() < 0.7 ? 0 : 1;
-            p.ts = rnd(6, 9.5);
-            p.al = 0.95;
-          } else if (u < 0.81) {
-            p.k = "orn";
-            p.tt = rnd(0.14, 0.95);
-            p.ang = Math.random() * 6.28;
-            p.rf = tierR(p.tt);
-            p.col = [3, 4, 0][i % 3];
-            p.ts = rnd(11, 16);
-            p.al = 1;
-          } else if (u < 0.9) {
-            p.k = "ground";
-            p.tt = 1;
-            p.ang = Math.random() * 6.28;
-            p.rf = 0.25 + 1.15 * Math.sqrt(Math.random());
-            p.col = Math.random() < 0.6 ? 1 : 0;
-            p.ts = rnd(3.5, 5.5);
-            p.al = 0.42;
-          } else {
-            p.k = "drift";
-            p.tt = Math.random();
-            p.ang = Math.random() * 6.28;
-            p.rf = rnd(1.1, 1.6);
-            p.orb = rnd(0.00012, 0.00035) * (Math.random() < 0.5 ? -1 : 1);
-            p.col = Math.random() < 0.6 ? 1 : 0;
-            p.ts = rnd(3.5, 6.5);
-            p.al = 0.7;
-          }
-          p.hx = rnd(-0.6, 0.6);
-          p.hy = rnd(-0.55, 0.55);
+          p.hx = rnd(-0.55, 0.55);
+          p.hy = Math.random();
           p.hz = rnd(-0.6, 1.2);
-          p.ss = rnd(3, 5.5);
+          p.ss = rnd(2.6, 4.8);
           p.xs = rnd(4, 6);
           p.jx = rnd(-0.9, 0.9);
           p.jy = rnd(-0.9, 0.9);
@@ -1929,12 +2341,14 @@
           p.hyN = -(13 * Math.cos(ht) - 5 * Math.cos(2 * ht) - 2 * Math.cos(3 * ht) - Math.cos(4 * ht)) / 16 * kf + 0.08;
           p.hzN = rnd(-0.18, 0.18) * kf;
           p.hs = rnd(4.5, 6.5);
+          const sr = Math.random();
+          p.colS = sr < 0.55 ? 0 : sr < 0.9 ? 1 : 2;
           const cr = Math.random();
-          p.colT = cr < 0.08 ? 3 : cr < 0.62 ? 0 : 1;
+          p.colT = cr < 0.1 ? 3 : cr < 0.64 ? 0 : 1;
           const hr = Math.random();
-          p.colH = hr < 0.58 ? 3 : hr < 0.82 ? 1 : 0;
-          p.prevCol = p.col;
-          p.curCol = p.col;
+          p.colH = hr < 0.6 ? 3 : hr < 0.84 ? 1 : 0;
+          p.prevCol = p.colS;
+          p.curCol = p.colS;
           computeTarget(p, "scatter", 0);
           p.x = TX; p.y = TY; p.z = TZ; p.s = TS; p.a = TA;
           p.fx = TX; p.fy = TY; p.fz = TZ; p.fs = TS; p.fa = TA;
@@ -1947,32 +2361,10 @@
       function computeTarget(p, sh, now) {
         if (sh === "scatter") {
           TX = p.hx * HW + Math.sin(now * 0.00031 + p.ph) * 18;
-          TY = p.hy * HH + Math.cos(now * 0.00027 + p.ph * 1.3) * 14;
-          TZ = p.hz * 280;
+          TY = p.hy * HH - HCY + Math.cos(now * 0.00027 + p.ph * 1.3) * 14;
+          TZ = p.hz * 260;
           TS = p.ss;
-          TA = 0.5;
-        } else if (sh === "tree") {
-          let ang, r, y;
-          if (p.k === "drift") {
-            ang = p.ang + now * p.orb + sceneAngle * 0.3;
-            r = p.rf * MAX_R;
-            y = -TREE_H / 2 + p.tt * TREE_H + Math.sin(now * 0.0009 + p.ph) * 10;
-          } else if (p.k === "ground") {
-            ang = p.ang + sceneAngle;
-            r = p.rf * MAX_R;
-            y = TREE_H / 2 + 14;
-          } else {
-            ang = p.ang + sceneAngle;
-            r = p.rf * MAX_R;
-            y = -TREE_H / 2 + p.tt * TREE_H;
-          }
-          const x = Math.cos(ang) * r;
-          const z = Math.sin(ang) * r;
-          TX = x;
-          TY = y * COS_T - z * SIN_T;
-          TZ = y * SIN_T + z * COS_T;
-          TS = p.ts;
-          TA = p.al;
+          TA = 0.3;
         } else if (sh === "heart") {
           const sw = Math.sin(now * 0.0007) * 0.5;
           const beat = 1 + 0.05 * Math.pow(Math.max(0, Math.sin(now * 0.0045)), 10);
@@ -1991,7 +2383,7 @@
           TY = q[1] + p.jy;
           TZ = Math.sin(now * 0.0012 + p.ph) * 6;
           TS = p.xs;
-          TA = 0.7;
+          TA = 0.72;
         }
       }
 
@@ -1999,30 +2391,39 @@
         const now = performance.now();
         shape = next;
         morphStart = now;
-        morphSwirl = o.swirl !== undefined ? o.swirl : (next === "tree" ? Math.PI * 1.6 : Math.PI * 1.1);
-        starDelay = o.starDelay !== undefined ? o.starDelay : 1500;
+        morphSwirl = o.swirl !== undefined ? o.swirl : Math.PI * 1.1;
         for (let i = 0; i < P.length; i++) {
           const p = P[i];
-          p.fx = p.x; p.fy = p.y; p.fz = p.z; p.fs = p.s; p.fa = p.a;
-          p.prevCol = p.curCol;
+          if (o.fromCandles) {
+            const cd = candles[i % candles.length];
+            p.fx = cd.sx - HCX + rnd(-3, 3);
+            p.fy = cd.sy - HCY + rnd(-3, 3);
+            p.fz = 0;
+            p.fs = 3;
+            p.fa = 1;
+            p.prevCol = 0;
+          } else {
+            p.fx = p.x; p.fy = p.y; p.fz = p.z; p.fs = p.s; p.fa = p.a;
+            p.prevCol = p.curCol;
+          }
           if (reduced) { p.delay = 0; p.dur = 1; continue; }
-          if (o.bottomUp) {
-            p.delay = (1 - p.tt) * 1000 + Math.random() * 260;
-            p.dur = rnd(1300, 1700);
+          if (o.fromCandles) {
+            p.delay = Math.random() * 700;
+            p.dur = rnd(1500, 2000);
           } else {
             computeTarget(p, next, now);
             p.delay = (TX / HW + 0.5) * 420 + Math.random() * 240;
             p.dur = rnd(1100, 1500);
           }
         }
-        document.body.classList.toggle("shape-alt", next !== "tree" && next !== "scatter");
+        document.body.classList.toggle("shape-alt", next !== "scatter");
         document.body.dataset.shape = next;
       }
 
       const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-      /* Hero pointer: drag to rotate, tap for fireworks, finger repels particles */
-      let ptrX = -999, ptrY = -999, ptrOn = false, dragging = false, dragX = 0, dragMoved = false;
+      let ptrX = -999, ptrY = -999, ptrOn = false;
+      let dimPulse = 0;
 
       function setPtr(e) {
         const r = hCanvas.getBoundingClientRect();
@@ -2030,88 +2431,18 @@
         ptrY = e.clientY - r.top;
       }
 
-      hCanvas.addEventListener("pointerdown", (e) => {
-        dragging = true;
-        dragMoved = false;
-        dragX = e.clientX;
-        setPtr(e);
-        ptrOn = true;
-      });
+      hCanvas.addEventListener("pointerdown", (e) => { setPtr(e); ptrOn = true; });
+      hCanvas.addEventListener("pointermove", (e) => { setPtr(e); if (e.pointerType === "mouse") ptrOn = true; });
+      hCanvas.addEventListener("pointerleave", () => { ptrOn = false; });
+      window.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") ptrOn = false; });
+      window.addEventListener("pointercancel", () => { ptrOn = false; });
 
-      hCanvas.addEventListener("pointermove", (e) => {
-        setPtr(e);
-        if (e.pointerType === "mouse") ptrOn = true;
-      });
-
-      hCanvas.addEventListener("pointerleave", () => { if (!dragging) ptrOn = false; });
-
-      window.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - dragX;
-        if (Math.abs(dx) > 4) dragMoved = true;
-        dragX = e.clientX;
-        if (shape === "tree") {
-          sceneAngle += dx * 0.011;
-          sceneVel = dx * 0.0042;
-        }
-        setPtr(e);
-      }, { passive: true });
-
-      const endDrag = (e) => {
-        dragging = false;
-        if (!e || e.pointerType !== "mouse") ptrOn = false;
-      };
-      window.addEventListener("pointerup", endDrag);
-      window.addEventListener("pointercancel", endDrag);
-
-      hCanvas.addEventListener("click", (e) => {
-        if (dragMoved || !opened) return;
-        spawnFirework(e.clientX, e.clientY, 40, 3.4);
-        crackle(e.clientX, e.clientY, 50);
-        sceneVel += 0.03;
-        const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-        music.chime(scale[Math.floor(Math.random() * scale.length)]);
-      });
-
-      function renderHero(now) {
-        hCtx.clearRect(0, 0, HW, HH);
-        if (!dragging && !reduced) {
-          sceneAngle += 0.0042 + sceneVel;
-          sceneVel *= 0.94;
-        }
-        const m = MOODS[moodKey];
+      function renderParticles(now) {
         const spr = sprites[moodKey];
         const since = now - morphStart;
-        treeW += ((shape === "tree" ? 1 : 0) - treeW) * 0.05;
-        starA += (((shape === "tree" && since > starDelay) ? 1 : 0) - starA) * 0.06;
-
-        hCtx.globalCompositeOperation = "lighter";
-
-        // Volumetric aura and ground glow
-        if (treeW > 0.02) {
-          const ag = hCtx.createRadialGradient(HCX, HCY, 0, HCX, HCY, TREE_H * 0.62);
-          ag.addColorStop(0, `rgba(${m.starGlow}, ${0.14 * treeW})`);
-          ag.addColorStop(0.5, `rgba(${m.pcols[2]}, ${0.05 * treeW})`);
-          ag.addColorStop(1, "rgba(0, 0, 0, 0)");
-          hCtx.fillStyle = ag;
-          hCtx.fillRect(0, 0, HW, HH);
-
-          const gy = HCY + (TREE_H / 2 + 14) * COS_T;
-          hCtx.save();
-          hCtx.translate(HCX, gy);
-          hCtx.scale(1, 0.2);
-          const gg = hCtx.createRadialGradient(0, 0, 0, 0, 0, MAX_R * 1.7);
-          gg.addColorStop(0, `rgba(${m.starGlow}, ${0.3 * treeW})`);
-          gg.addColorStop(1, "rgba(0, 0, 0, 0)");
-          hCtx.fillStyle = gg;
-          hCtx.beginPath();
-          hCtx.arc(0, 0, MAX_R * 1.7, 0, Math.PI * 2);
-          hCtx.fill();
-          hCtx.restore();
-        }
-
-        const isText = shape === "name" || shape === "birthday";
+        const isText = shape === "n20" || shape === "birthday" || shape === "name";
         const isHeart = shape === "heart";
+        hCtx.globalCompositeOperation = "lighter";
         for (let i = 0; i < P.length; i++) {
           const p = P[i];
           computeTarget(p, shape, now);
@@ -2129,9 +2460,9 @@
             s = p.fs + (TS - p.fs) * e;
             a = p.fa + (TA - p.fa) * e;
             const sw = (1 - e) * morphSwirl * p.swd;
-            const c = Math.cos(sw), sn = Math.sin(sw);
-            const nx = x * c - z * sn;
-            z = x * sn + z * c;
+            const cs = Math.cos(sw), sn = Math.sin(sw);
+            const nx = x * cs - z * sn;
+            z = x * sn + z * cs;
             x = nx;
           }
           p.x = x; p.y = y; p.z = z; p.s = s; p.a = a;
@@ -2157,128 +2488,135 @@
           const alpha = a * tw * depth;
           if (alpha < 0.02) continue;
           const r = s * sc;
-          const tgtCol = isText ? p.colT : isHeart ? p.colH : p.col;
+          const tgtCol = isText ? p.colT : isHeart ? p.colH : p.colS;
           const col = lp >= 0.5 ? tgtCol : p.prevCol;
           p.curCol = col;
           hCtx.globalAlpha = alpha > 1 ? 1 : alpha;
           hCtx.drawImage(spr[col], sx - r, sy - r, r * 2, r * 2);
         }
         hCtx.globalAlpha = 1;
-
-        // Wish stars on the tree
-        if (starA > 0.01) {
-          for (let i = 0; i < wishStars.length; i++) {
-            const w = wishStars[i];
-            w.born = Math.min(1, w.born + 0.03);
-            const ang = w.ang + sceneAngle;
-            const r = tierR(w.tt) * MAX_R * 1.08;
-            const y0 = -TREE_H / 2 + w.tt * TREE_H;
-            const x0 = Math.cos(ang) * r, z0 = Math.sin(ang) * r;
-            const ty = y0 * COS_T - z0 * SIN_T;
-            const tz = y0 * SIN_T + z0 * COS_T;
-            const sc = FOV / (FOV + tz);
-            const sx = HCX + x0 * sc, sy = HCY + ty * sc;
-            const front = tz < 0 ? 1 : 0.4;
-            const pulse = (0.86 + 0.22 * Math.sin(now * 0.004 + w.ph)) * w.born;
-            hCtx.globalAlpha = starA * front;
-            const gr = 26 * sc * pulse;
-            hCtx.drawImage(starSprites[moodKey], sx - gr, sy - gr, gr * 2, gr * 2);
-            drawFourStar(hCtx, sx, sy, 10 * sc * pulse, 3 * sc * pulse, "#ffffff");
-          }
-          hCtx.globalAlpha = 1;
-        }
-
-        // Crown star
-        const y0 = -TREE_H / 2 - 10;
-        const tyS = y0 * COS_T, tzS = y0 * SIN_T;
-        const scS = FOV / (FOV + tzS);
-        const sxS = HCX, syS = HCY + tyS * scS;
-        starScreenY = syS;
-        if (starA > 0.01) {
-          const pulse = 0.9 + 0.12 * Math.sin(now * 0.003);
-          hCtx.globalAlpha = starA;
-          const gr = 74 * pulse;
-          hCtx.drawImage(starSprites[moodKey], sxS - gr, syS - gr, gr * 2, gr * 2);
-
-          const fl = hCtx.createLinearGradient(sxS - 80 * pulse, syS, sxS + 80 * pulse, syS);
-          fl.addColorStop(0, "rgba(255, 255, 255, 0)");
-          fl.addColorStop(0.5, `rgba(${m.starGlow}, 0.85)`);
-          fl.addColorStop(1, "rgba(255, 255, 255, 0)");
-          hCtx.strokeStyle = fl;
-          hCtx.lineWidth = 1.6;
-          hCtx.beginPath();
-          hCtx.moveTo(sxS - 80 * pulse, syS);
-          hCtx.lineTo(sxS + 80 * pulse, syS);
-          hCtx.stroke();
-
-          const fv = hCtx.createLinearGradient(sxS, syS - 46 * pulse, sxS, syS + 46 * pulse);
-          fv.addColorStop(0, "rgba(255, 255, 255, 0)");
-          fv.addColorStop(0.5, `rgba(${m.starGlow}, 0.75)`);
-          fv.addColorStop(1, "rgba(255, 255, 255, 0)");
-          hCtx.strokeStyle = fv;
-          hCtx.lineWidth = 1.3;
-          hCtx.beginPath();
-          hCtx.moveTo(sxS, syS - 46 * pulse);
-          hCtx.lineTo(sxS, syS + 46 * pulse);
-          hCtx.stroke();
-
-          hCtx.save();
-          hCtx.translate(sxS, syS);
-          hCtx.rotate(Math.PI / 4 + now * 0.0003);
-          drawFourStar(hCtx, 0, 0, 10 * pulse, 2 * pulse, `rgba(${m.starGlow}, 0.7)`);
-          hCtx.restore();
-          drawFourStar(hCtx, sxS, syS, 16 * pulse, 4.4 * pulse, "#fffdf2");
-          drawFourStar(hCtx, sxS, syS, 8 * pulse, 2.4 * pulse, "#ffffff");
-          hCtx.globalAlpha = 1;
-        }
-
-        if (starFlash > 0.01) {
-          const rr = (1 - starFlash) * 220 + 20;
-          hCtx.strokeStyle = `rgba(${m.starGlow}, ${starFlash})`;
-          hCtx.lineWidth = 2;
-          hCtx.beginPath();
-          hCtx.arc(sxS, syS, rr, 0, Math.PI * 2);
-          hCtx.stroke();
-          hCtx.globalAlpha = starFlash;
-          const fr = 160 * (1.2 - starFlash * 0.5);
-          hCtx.drawImage(starSprites[moodKey], sxS - fr, syS - fr, fr * 2, fr * 2);
-          hCtx.globalAlpha = 1;
-          starFlash *= 0.95;
-        }
-
         hCtx.globalCompositeOperation = "source-over";
       }
 
-      function heroPoint(xRatio, y) {
+      function renderHero(now) {
+        hCtx.clearRect(0, 0, HW, HH);
+        for (let i = 0; i < candles.length; i++) {
+          const cd = candles[i];
+          cd.f += (cd.target - cd.f) * (cd.target > 0 ? 0.16 : 0.32);
+        }
+        if (opened && cakeIn < 1) cakeIn = Math.min(1, cakeIn + (reduced ? 1 : 0.016));
+        const shiftTarget = shape === "scatter" ? CK.shiftUp : 0;
+        cakeShift += (shiftTarget - cakeShift) * (reduced ? 1 : 0.045);
+
+        if (shape === "scatter") {
+          renderParticles(now);
+          drawCake(now);
+        } else {
+          drawCake(now);
+          renderParticles(now);
+        }
+
+        if (dimPulse > 0.01) {
+          hCtx.fillStyle = `rgba(0, 0, 0, ${dimPulse * 0.4})`;
+          hCtx.fillRect(0, 0, HW, HH);
+          dimPulse *= 0.93;
+        }
+      }
+
+      function heroPoint(x, y) {
         const r = hero.getBoundingClientRect();
-        return { x: r.left + HW * xRatio, y: r.top + y };
+        return { x: r.left + x, y: r.top + y };
       }
 
       /* ================================================================
-         5. OPENING SEQUENCE AND MAGIC SHOW
+         6. THE RITUAL: open → light 20 candles → wish → blow → celebrate
       ================================================================ */
       const intro = document.getElementById("intro");
+      const micBtn = document.getElementById("mic-btn");
+      const micLabel = document.getElementById("mic-label");
       let opened = false;
+      let state = "intro";
+      let lightToken = 0;
       let seqTimers = [];
+      let celebrated = false;
+      const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
 
       function clearSeq() {
         seqTimers.forEach((t) => window.clearTimeout(t));
         seqTimers = [];
       }
 
-      function starIgnite() {
-        starFlash = 1;
-        const pt = heroPoint(0.5, starScreenY);
-        spawnFirework(pt.x, pt.y, 56, 3.8);
-        crackle(pt.x, pt.y, 80);
-        music.chord([659.25, 783.99, 1046.5, 1318.5]);
+      function setHint(text) {
+        hintEl.textContent = text;
       }
 
-      function finale() {
+      function lightCandles() {
+        const tok = ++lightToken;
+        state = "lighting";
+        celebrated = false;
+        lightOrder.forEach((cd, k) => {
+          window.setTimeout(() => {
+            if (tok !== lightToken) return;
+            cd.target = 1;
+            const pt = heroPoint(cd.sx, cd.sy);
+            spawnFirework(pt.x, pt.y, 6, 1.1, "255, 220, 150");
+            music.chime(PENTA[k % PENTA.length]);
+          }, reduced ? 0 : k * 85);
+        });
+        window.setTimeout(() => {
+          if (tok === lightToken) state = "lit";
+        }, reduced ? 0 : lightOrder.length * 85 + 200);
+      }
+
+      function extinguish(cd) {
+        if (cd.target === 0) return;
+        cd.target = 0;
+        emitSmoke(cd);
+        if (!celebrated && candles.every((c) => c.target === 0)) {
+          celebrated = true;
+          window.setTimeout(celebrate, 380);
+        }
+      }
+
+      function blowAll() {
+        if (state !== "lit" && state !== "lighting") return;
+        lightToken++;
+        state = "blowing";
+        const litNow = candles.filter((c) => c.target > 0);
+        if (!litNow.length) {
+          celebrated = true;
+          celebrate();
+          return;
+        }
+        if (navigator.vibrate) navigator.vibrate(30);
+        litNow.forEach((cd) => {
+          window.setTimeout(() => extinguish(cd), reduced ? 0 : ((cd.xn + 1) / 2) * 520 + Math.random() * 220);
+        });
+      }
+
+      function playCelebration(fromCandles) {
+        clearSeq();
+        morphTo("n20", { fromCandles, swirl: fromCandles ? Math.PI * 0.5 : Math.PI * 1.1 });
+        const steps = [["birthday", 4200], ["name", 8200], ["heart", 12200], ["scatter", 16400]];
+        steps.forEach(([s, t]) => {
+          seqTimers.push(window.setTimeout(() => {
+            morphTo(s, s === "scatter" ? { swirl: Math.PI * 0.8 } : {});
+            if (s === "heart") {
+              seqTimers.push(window.setTimeout(() => {
+                const pt = heroPoint(HCX, HCY);
+                spawnFirework(pt.x, pt.y, 48, 3.6, MOODS[moodKey].sparkAlt);
+                music.chord([523.25, 659.25, 783.99]);
+              }, 1500));
+            } else if (s !== "scatter") {
+              music.chord([523.25, 659.25, 783.99, 1046.5]);
+            }
+          }, t));
+        });
+      }
+
+      function rocketVolley(n = 5) {
         const cols = MOODS[moodKey].pcols;
-        const plan = [
-          [0.24, 0.2, 0], [0.76, 0.24, 3], [0.5, 0.11, 1], [0.34, 0.3, 4], [0.66, 0.3, 0]
-        ];
+        const plan = [[0.24, 0.2, 0], [0.76, 0.24, 3], [0.5, 0.11, 1], [0.34, 0.3, 4], [0.66, 0.3, 0]].slice(0, n);
         plan.forEach(([fx, fy, ci], i) => {
           seqTimers.push(window.setTimeout(() => {
             launchRocket(W * (0.5 + (fx - 0.5) * 0.35), W * fx, H * fy, cols[ci]);
@@ -2286,25 +2624,31 @@
         });
       }
 
-      function playMagic() {
+      function celebrate() {
+        state = "blown";
+        stopMic();
+        document.body.classList.add("blown");
+        setHint("20 岁生日快乐 · 轻点夜空放烟花");
+        dimPulse = 1;
+        window.setTimeout(() => {
+          fxFlash = 1;
+          confettiCannons();
+          if (music.playing) music.setSong("jingle");
+          else music.song = "jingle";
+          music.chord([523.25, 659.25, 783.99, 1046.5, 1318.51]);
+          playCelebration(true);
+          rocketVolley(5);
+        }, 420);
+      }
+
+      function relight() {
         clearSeq();
-        const steps = [["name", 0], ["birthday", 3800], ["heart", 7800], ["tree", 11800]];
-        steps.forEach(([s, t]) => {
-          seqTimers.push(window.setTimeout(() => {
-            morphTo(s);
-            if (s === "heart") {
-              seqTimers.push(window.setTimeout(() => {
-                const pt = heroPoint(0.5, HCY);
-                spawnFirework(pt.x, pt.y, 48, 3.6, MOODS[moodKey].sparkAlt);
-                music.chord([523.25, 659.25, 783.99]);
-              }, 1500));
-            } else if (s === "tree") {
-              seqTimers.push(window.setTimeout(starIgnite, 1500));
-            } else {
-              music.chord([523.25, 659.25, 783.99, 1046.5]);
-            }
-          }, t));
-        });
+        if (shape !== "scatter") morphTo("scatter", { swirl: Math.PI * 0.8 });
+        document.body.classList.remove("blown");
+        setHint("闭上眼许个愿，再吹灭蜡烛");
+        if (music.playing) music.setSong("birthday");
+        else music.song = "birthday";
+        lightCandles();
       }
 
       function openGift() {
@@ -2313,17 +2657,13 @@
         intro.classList.add("opening");
         if (navigator.vibrate) navigator.vibrate([20, 50, 20]);
         if (!music.playing) syncMusicBtn(music.toggle());
-        music.chord([523.25, 659.25, 783.99, 1046.5]);
 
         window.setTimeout(() => {
           document.documentElement.classList.remove("intro-lock");
           document.body.classList.add("revealed");
-          morphTo("tree", { bottomUp: true, swirl: Math.PI * 2.4, starDelay: 2300 });
         }, 380);
 
-        window.setTimeout(starIgnite, 380 + 2500);
-        window.setTimeout(finale, 380 + 2900);
-        window.setTimeout(playMagic, 380 + 9500);
+        window.setTimeout(lightCandles, reduced ? 400 : 1700);
       }
 
       intro.addEventListener("click", openGift);
@@ -2335,16 +2675,26 @@
       });
       intro.focus({ preventScroll: true });
 
-      document.getElementById("magic-btn").addEventListener("click", () => {
-        playMagic();
+      document.getElementById("blow-btn").addEventListener("click", blowAll);
+      document.getElementById("replay-btn").addEventListener("click", () => {
+        confettiCannons();
+        playCelebration(false);
+        rocketVolley(3);
       });
+      document.getElementById("relight-btn").addEventListener("click", relight);
 
-      document.getElementById("firework-btn").addEventListener("click", () => {
-        const cols = MOODS[moodKey].pcols;
-        [0.3, 0.7, 0.5].forEach((fx, i) => {
-          window.setTimeout(() => launchRocket(W * (0.5 + (fx - 0.5) * 0.3), W * fx, H * rnd(0.14, 0.3), cols[(i * 2) % cols.length]), i * 220);
-        });
-        sceneVel = 0.06;
+      hCanvas.addEventListener("click", (e) => {
+        if (!opened) return;
+        const r = hCanvas.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        if ((state === "lit" || state === "lighting") && cakeContains(x, y)) {
+          blowAll();
+          return;
+        }
+        spawnFirework(e.clientX, e.clientY, 40, 3.4);
+        crackle(e.clientX, e.clientY, 50);
+        music.chime(PENTA[Math.floor(Math.random() * 6)]);
       });
 
       const moodChips = document.querySelectorAll(".mood-chip");
@@ -2355,15 +2705,119 @@
           moodKey = next;
           document.body.dataset.mood = next;
           moodChips.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          const pt = heroPoint(0.5, HCY);
-          spawnFirework(pt.x, pt.y, 36, 3.4);
-          sceneVel = 0.065;
+          const pt = heroPoint(CK.cx, CK.tTopY + curOff);
+          spawnFirework(pt.x, pt.y, 30, 3.0);
           music.chord([440.0, 523.25, 659.25, 880.0]);
         });
       });
 
+      /* Blow into the microphone */
+      let mic = null;
+
+      function stopMic() {
+        if (!mic) return;
+        mic.stream.getTracks().forEach((t) => t.stop());
+        mic = null;
+        windLevel = 0;
+        micBtn.setAttribute("aria-pressed", "false");
+        micLabel.textContent = "对着手机吹";
+      }
+
+      async function startMic() {
+        if (mic) { stopMic(); setHint("闭上眼许个愿，再吹灭蜡烛"); return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setHint("这里用不了麦克风，点「吹灭蜡烛」也可以");
+          return;
+        }
+        try {
+          music.ensure();
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const src = music.ctx.createMediaStreamSource(stream);
+          const an = music.ctx.createAnalyser();
+          an.fftSize = 512;
+          src.connect(an);
+          mic = { stream, an, buf: new Uint8Array(an.fftSize), hot: 0, frame: 0 };
+          micBtn.setAttribute("aria-pressed", "true");
+          micLabel.textContent = "正在听…";
+          setHint("对着手机用力吹一口气");
+        } catch (err) {
+          setHint("没有拿到麦克风权限，点「吹灭蜡烛」也可以");
+        }
+      }
+
+      function updateMic() {
+        if (!mic) return;
+        mic.an.getByteTimeDomainData(mic.buf);
+        let sum = 0;
+        for (let i = 0; i < mic.buf.length; i++) {
+          const v = (mic.buf[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / mic.buf.length);
+        windLevel += (clamp((rms - 0.04) * 5, 0, 1.4) - windLevel) * 0.3;
+        if (state !== "lit" && state !== "lighting" && state !== "blowing") return;
+        mic.frame += 1;
+        if (rms > 0.13) {
+          mic.hot += 1;
+          if (mic.hot >= 3 && mic.frame % 4 === 0) {
+            if (state !== "blowing") { lightToken++; state = "blowing"; }
+            const litNow = candles.filter((c) => c.target > 0);
+            const k = Math.min(litNow.length, 1 + Math.floor((rms - 0.13) * 28));
+            for (let j = 0; j < k; j++) {
+              const pick = litNow.splice(Math.floor(Math.random() * litNow.length), 1)[0];
+              if (pick) extinguish(pick);
+            }
+          }
+        } else {
+          mic.hot = 0;
+        }
+      }
+
+      micBtn.addEventListener("click", startMic);
+
       /* ================================================================
-         6. CAPRICORN CRYSTAL GLOBE
+         7. GIFTS
+      ================================================================ */
+      const giftMessages = [
+        { line: "愿二十岁的你，自由又明亮", f: 523.25 },
+        { line: "愿冬日所有细小美好都偏爱你", f: 587.33 },
+        { line: "愿你永远保有好奇和温柔", f: 659.25 },
+        { line: "罗亦，20 岁生日快乐", f: 783.99 }
+      ];
+
+      const openedGifts = new Set([0]);
+      const giftTiles = document.querySelectorAll(".gift-tile");
+      const giftLineEl = document.getElementById("gift-line");
+      const giftDotEls = document.querySelectorAll("#gift-dots span");
+
+      giftTiles.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.gift);
+          const item = giftMessages[idx];
+          if (!item) return;
+          const wasAll = openedGifts.size === giftMessages.length;
+          openedGifts.add(idx);
+          giftTiles.forEach((b) => {
+            const bi = Number(b.dataset.gift);
+            b.setAttribute("aria-expanded", String(bi === idx));
+            if (openedGifts.has(bi)) b.classList.add("is-opened");
+          });
+          giftDotEls.forEach((d, i) => d.classList.toggle("on", i < openedGifts.size));
+          giftLineEl.textContent = item.line;
+          const r = btn.getBoundingClientRect();
+          spawnFirework(r.left + r.width / 2, r.top + r.height * 0.35, 32, 3.0);
+          if (openedGifts.size === giftMessages.length && !wasAll) {
+            giftLineEl.textContent = "✦ 四份礼物都拆开啦：罗亦，20 岁生日快乐 ✦";
+            music.chord([523.25, 659.25, 783.99, 1046.5]);
+            confettiCannons();
+          } else {
+            music.chime(item.f);
+          }
+        });
+      });
+
+      /* ================================================================
+         8. CAPRICORN GLOBE
       ================================================================ */
       const globeWrap = document.getElementById("globe-wrap");
       const astroCanvas = document.getElementById("astro-canvas");
@@ -2401,7 +2855,7 @@
       const starNotes = {
         deneb: { line: "冬夜最深处，自有温柔微光", f: 523.25 },
         nashira: { line: "总能接住晚风与细小浪漫", f: 587.33 },
-        arc: { line: "岁末星河长明，万事顺遂", f: 659.25 },
+        arc: { line: "二十岁的星河，长明不熄", f: 659.25 },
         dabih: { line: "清醒笃定，也永远自由轻盈", f: 698.46 },
         algedi: { line: "按自己的节拍，自在盛开", f: 783.99 }
       };
@@ -2543,104 +2997,38 @@
       }
 
       /* ================================================================
-         7. GIFT BOXES
-      ================================================================ */
-      const giftMessages = [
-        { line: "愿你永远拥有留白与自由", f: 523.25 },
-        { line: "愿冬日所有细小美好都偏爱你", f: 587.33 },
-        { line: "愿你既笃定清醒，又轻盈真挚", f: 659.25 },
-        { line: "生日快乐，愿你天天开心", f: 783.99 }
-      ];
-
-      const openedGifts = new Set([0]);
-      const giftTiles = document.querySelectorAll(".gift-tile");
-      const giftLineEl = document.getElementById("gift-line");
-      const giftDotEls = document.querySelectorAll("#gift-dots span");
-
-      giftTiles.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.gift);
-          const item = giftMessages[idx];
-          if (!item) return;
-          const wasAll = openedGifts.size === giftMessages.length;
-          openedGifts.add(idx);
-          giftTiles.forEach((b) => {
-            const bi = Number(b.dataset.gift);
-            b.setAttribute("aria-expanded", String(bi === idx));
-            if (openedGifts.has(bi)) b.classList.add("is-opened");
-          });
-          giftDotEls.forEach((d, i) => d.classList.toggle("on", i < openedGifts.size));
-          giftLineEl.textContent = item.line;
-          const r = btn.getBoundingClientRect();
-          spawnFirework(r.left + r.width / 2, r.top + r.height * 0.35, 32, 3.0);
-          if (openedGifts.size === giftMessages.length && !wasAll) {
-            giftLineEl.textContent = "✦ 圣诞与生日的双倍祝福：罗亦，天天开心 ✦";
-            music.chord([523.25, 659.25, 783.99, 1046.5]);
-            const cols = MOODS[moodKey].pcols;
-            [0.25, 0.75, 0.5].forEach((fx, i) => {
-              window.setTimeout(() => launchRocket(W * fx, W * fx, H * rnd(0.16, 0.3), cols[(i * 2) % cols.length]), i * 260);
-            });
-          } else {
-            music.chime(item.f);
-          }
-        });
-      });
-
-      /* ================================================================
-         8. WISH STARS ON THE TREE
+         9. WISH
       ================================================================ */
       const wishForm = document.getElementById("wish-form");
       const wishInput = document.getElementById("wish-input");
       const wishStream = document.getElementById("wish-stream");
-      const backTreeBtn = document.getElementById("back-tree-btn");
 
-      function hangWish(raw) {
+      function sendWish(raw) {
         const text = raw.trim();
         if (!text) { wishInput.focus(); return; }
-        const idx = wishStars.length;
-        wishStars.push({ tt: 0.22 + ((idx * 0.19) % 0.66), ang: -sceneAngle - Math.PI / 2 + idx * 0.9, ph: Math.random() * 6.28, born: 0 });
-        if (shape !== "tree") {
-          clearSeq();
-          morphTo("tree");
-        }
-        sceneVel = 0.02;
-        hintEl.textContent = `✦ 树上已有 ${wishStars.length} 颗许愿星`;
-        hintEl.classList.add("is-sticky");
-
         const r = wishForm.getBoundingClientRect();
         launchWishComet(r.left + r.width * 0.5, r.top + 10);
         spawnFirework(r.left + r.width * 0.5, r.top, 26, 2.8);
         music.chord([523.25, 587.33, 698.46, 1046.5]);
-
         const chip = document.createElement("div");
         chip.className = "wish-star-chip";
-        chip.textContent = `✦ 「${text}」已挂上枝头`;
+        chip.textContent = `✦ 「${text}」已送上星空`;
         wishStream.prepend(chip);
         while (wishStream.children.length > 3) wishStream.lastElementChild.remove();
-        backTreeBtn.classList.add("is-shown");
         wishInput.value = "";
       }
 
       wishForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        hangWish(wishInput.value);
+        sendWish(wishInput.value);
       });
 
       document.querySelectorAll(".quick-pill").forEach((p) => {
-        p.addEventListener("click", () => hangWish(p.dataset.wish || p.textContent));
-      });
-
-      backTreeBtn.addEventListener("click", () => {
-        hero.scrollIntoView({ behavior: "smooth" });
-        window.setTimeout(() => {
-          const pt = heroPoint(0.5, HCY - TREE_H * 0.15);
-          spawnFirework(pt.x, pt.y, 38, 3.5);
-          sceneVel = 0.07;
-        }, 560);
+        p.addEventListener("click", () => sendWish(p.dataset.wish || p.textContent));
       });
 
       /* ================================================================
-         9. MAIN LOOP
+         10. MAIN LOOP
       ================================================================ */
       let tick = 0;
       let raf = null;
@@ -2649,9 +3037,9 @@
         skyCtx.save();
         skyCtx.globalCompositeOperation = "lighter";
         const clouds = [
-          { x: 0.24, y: 0.16, rx: 0.52, ry: 0.19, rgb: m.auroraA, a: 0.12, spd: 0.006, ph: 0.2 },
-          { x: 0.76, y: 0.22, rx: 0.48, ry: 0.18, rgb: m.auroraB, a: 0.085, spd: 0.005, ph: 2.4 },
-          { x: 0.5, y: 0.12, rx: 0.58, ry: 0.16, rgb: m.auroraA, a: 0.08, spd: 0.004, ph: 4.1 }
+          { x: 0.24, y: 0.16, rx: 0.52, ry: 0.19, rgb: m.auroraA, a: 0.1, spd: 0.006, ph: 0.2 },
+          { x: 0.76, y: 0.22, rx: 0.48, ry: 0.18, rgb: m.auroraB, a: 0.08, spd: 0.005, ph: 2.4 },
+          { x: 0.5, y: 0.12, rx: 0.58, ry: 0.16, rgb: m.auroraA, a: 0.07, spd: 0.004, ph: 4.1 }
         ];
         for (let i = 0; i < clouds.length; i++) {
           const c = clouds[i];
@@ -2713,6 +3101,8 @@
           }
         }
 
+        updateMic();
+
         const heroRect = hero.getBoundingClientRect();
         if (heroRect.bottom > 0 && heroRect.top < H) renderHero(now);
 
@@ -2720,6 +3110,16 @@
         if (globeRect.bottom > 0 && globeRect.top < H) renderAstro(tick, m);
 
         fxCtx.clearRect(0, 0, W, H);
+
+        if (fxFlash > 0.01) {
+          const fg = fxCtx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, Math.max(W, H) * 0.8);
+          fg.addColorStop(0, `rgba(255, 246, 220, ${fxFlash * 0.55})`);
+          fg.addColorStop(1, "rgba(255, 246, 220, 0)");
+          fxCtx.fillStyle = fg;
+          fxCtx.fillRect(0, 0, W, H);
+          fxFlash *= 0.9;
+        }
+
         fxCtx.save();
         fxCtx.globalCompositeOperation = "lighter";
 
@@ -2776,12 +3176,31 @@
         }
         fxCtx.restore();
 
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.vx *= 0.985;
+          c.vy = c.vy * 0.985 + 0.22;
+          c.x += c.vx + Math.sin(c.tilt) * 0.6;
+          c.y += c.vy;
+          c.rot += c.vr;
+          c.tilt += c.vt;
+          if (c.y > H + 40 && c.vy > 0) { confetti.splice(i, 1); continue; }
+          fxCtx.save();
+          fxCtx.translate(c.x, c.y);
+          fxCtx.rotate(c.rot);
+          fxCtx.scale(1, Math.cos(c.tilt));
+          fxCtx.fillStyle = c.color;
+          fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          fxCtx.restore();
+        }
+
         raf = window.requestAnimationFrame(loop);
       }
 
       resizeFull();
       initSky();
       layoutHero();
+      sampleAllText();
       buildParticles();
       resizeAstro();
       raf = window.requestAnimationFrame(loop);
@@ -2790,6 +3209,7 @@
       window.addEventListener("resize", () => {
         resizeFull();
         layoutHero();
+        sampleAllText();
         resizeAstro();
         if (Math.abs(window.innerWidth - lastW) > 40) {
           lastW = window.innerWidth;
