@@ -1139,19 +1139,117 @@
     }
 
     .closing {
+      position: relative;
       text-align: center;
-      padding: 1.4rem 1.2rem calc(3rem + env(safe-area-inset-bottom, 0px));
-      color: var(--ink-soft);
-      font-size: 0.84rem;
-      letter-spacing: 0.18em;
-      text-indent: 0.18em;
+      padding: clamp(3.4rem, 11vw, 5.2rem) 1.5rem calc(4.8rem + env(safe-area-inset-bottom, 0px));
+      overflow: hidden;
+    }
+
+    .closing::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: min(88vw, 420px);
+      height: 220px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, var(--gold-glow) 0%, transparent 72%);
+      opacity: 0;
+      transition: opacity 1.8s ease 0.4s;
+      pointer-events: none;
+    }
+
+    .closing.is-in::before { opacity: 0.42; }
+
+    .closing-crest {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.55rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1s ease, transform 1s var(--ease-out);
+    }
+
+    .closing.is-in .closing-crest { opacity: 1; transform: none; }
+
+    .closing-crest-line {
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-hi));
+    }
+
+    .closing-crest-line.r {
+      background: linear-gradient(90deg, var(--line-hi), transparent);
     }
 
     .closing-star {
-      display: block;
+      display: inline-block;
       color: var(--gold);
-      margin-bottom: 0.55rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      text-shadow: 0 0 14px var(--gold-glow);
+      animation: twinkleBulb 3.4s ease-in-out infinite;
+    }
+
+    .closing-quote {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.42rem, 6.2vw, 1.92rem);
+      line-height: 1.95;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      color: var(--gold-hi);
+      text-shadow: 0 0 24px var(--gold-glow), 0 0 56px rgba(237, 208, 140, 0.16);
+      cursor: pointer;
+    }
+
+    .cq-beat {
+      display: block;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(14px);
+      transition: opacity 1.2s var(--ease-out), filter 1.2s var(--ease-out), transform 1.2s var(--ease-out);
+    }
+
+    .closing.is-in .cq-1 {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+      transition-delay: 0.15s;
+    }
+
+    .closing.is-in .cq-2 {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+      transition-delay: 0.95s;
+    }
+
+    .closing-sign {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.85rem;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.1s ease 1.85s, transform 1.1s var(--ease-out) 1.85s;
+    }
+
+    .closing.is-in .closing-sign { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .closing::before { opacity: 0.42; }
+      .closing-crest, .cq-beat, .closing-sign {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1509,9 +1607,17 @@
     </div>
   </main>
 
-  <footer class="closing">
-    <span class="closing-star" aria-hidden="true">✦</span>
-    罗亦　20 岁生日快乐，山海可赴，天天开心
+  <footer class="closing" id="closing">
+    <div class="closing-crest" aria-hidden="true">
+      <span class="closing-crest-line"></span>
+      <span class="closing-star">✦</span>
+      <span class="closing-crest-line r"></span>
+    </div>
+    <p class="closing-quote" id="closing-quote">
+      <span class="cq-beat cq-1">首先你要开心</span>
+      <span class="cq-beat cq-2">其次都是其次</span>
+    </p>
+    <p class="closing-sign">罗亦 · 20 岁生日快乐</p>
   </footer>
 
   <script>
@@ -3001,6 +3107,44 @@
 
       document.querySelectorAll(".quick-pill").forEach((p) => {
         p.addEventListener("click", () => sendWish(p.dataset.wish || p.textContent));
+      });
+
+      /* ================================================================
+         9B. CLOSING EPILOGUE REVEAL
+      ================================================================ */
+      const closingEl = document.getElementById("closing");
+      const closingQuoteEl = document.getElementById("closing-quote");
+      let closingRevealed = false;
+      let closingObs = null;
+
+      function revealClosing() {
+        if (closingRevealed) return;
+        closingRevealed = true;
+        closingEl.classList.add("is-in");
+        if (closingObs) closingObs.disconnect();
+        window.removeEventListener("scroll", checkClosingInView);
+      }
+
+      function checkClosingInView() {
+        if (!opened || closingRevealed) return;
+        const r = closingEl.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92 && r.bottom > 0) revealClosing();
+      }
+
+      if (reduced || !("IntersectionObserver" in window)) {
+        revealClosing();
+      } else {
+        closingObs = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting) && opened) revealClosing();
+        }, { threshold: 0.2 });
+        closingObs.observe(closingEl);
+        window.addEventListener("scroll", checkClosingInView, { passive: true });
+      }
+
+      closingQuoteEl.addEventListener("click", () => {
+        const r = closingQuoteEl.getBoundingClientRect();
+        spawnFirework(r.left + r.width * 0.5, r.top + r.height * 0.5, 22, 2.2, "255, 240, 200");
+        music.chime(659.25);
       });
 
       /* ================================================================
